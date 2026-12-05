@@ -299,6 +299,7 @@ details>summary{list-style:none;cursor:pointer} details>summary::-webkit-details
                 <span class="chip gc-exit" data-i18n="look_exit">出口</span><span class="chip gc-pet" data-i18n="look_pet">宠物躲藏处</span>
               </div>
               <p id="lookSummary" class="mt-3 text-sm text-[#c8d2df]"></p>
+              <p id="lookDemoNote" class="hidden mt-3 rounded-xl p-3 text-xs leading-relaxed" style="background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.4);color:#7db4ff" data-i18n="look_demo_note">示例标注 · 未分析这张照片：当前为本地兜底，九宫格标注是示例数据。接入 API key 后，观察员才会真正识别你的空间。</p>
             </div>
             <div id="lookLists" class="space-y-3"></div>
             <button id="btnDrill" class="btn-primary w-full py-4 text-xl sticky bottom-3 z-10" style="box-shadow:0 8px 28px rgba(0,0,0,.55)" data-i18n="look_btn_drill">开始演练</button>
@@ -470,6 +471,7 @@ setup_privacy:'请只拍空间，不要拍人脸。本工具为演练辅助，�
 look_h2:'① 观察员看到的空间', look_loading:'观察员正在分析这个空间…',
 look_haz:'危险物', look_safe:'安全点', look_exit:'出口', look_pet:'宠物躲藏处', look_btn_drill:'开始演练', grid_n:'{g} 号格',
 risk_high:'高', risk_mid:'中', risk_low:'低',
+look_demo_note:'示例标注 · 未分析这张照片：当前为本地兜底，九宫格标注是示例数据。接入 API key 后，观察员才会真正识别你的空间。',
 prologue_kicker:'序 幕', prologue_alert:'AC ALERT · 紧急警报', prologue_ago:'3 小时前',
 prologue_warn_t:'撤离警告 Evacuation Warning', prologue_warn_s:'您所在区域存在山火威胁，请做好撤离准备…', prologue_swipe:'︿ 上滑忽略', prologue_continue:'继续',
 hud_score:'生存分数', act_label:'第 {i} / {n} 幕 · {title}', banner_pre:'⚠ 上一幕的代价：', banner_timeout:'你愣住了，时间白白流走。', banner_fallback:'你的错误决定造成了后果。',
@@ -544,6 +546,7 @@ setup_privacy:'Photograph the space only, never faces. Drill aid — not a repla
 look_h2:'① What the Look agent sees', look_loading:'Look agent is reading this space…',
 look_haz:'Hazards', look_safe:'Safe spots', look_exit:'Exits', look_pet:'Pet hiding spots', look_btn_drill:'Start the drill', grid_n:'cell {g}',
 risk_high:'high', risk_mid:'mid', risk_low:'low',
+look_demo_note:'Sample overlay · this photo was not analyzed: running on local fallback, so the grid labels are sample data. Connect an API key and the Look agent will recognize your actual space.',
 prologue_kicker:'PROLOGUE', prologue_alert:'AC ALERT · EMERGENCY', prologue_ago:'3h ago',
 prologue_warn_t:'Evacuation Warning', prologue_warn_s:'Wildfire threat in your area. Prepare to evacuate…', prologue_swipe:'︿ swipe up to dismiss', prologue_continue:'Continue',
 hud_score:'Survival score', act_label:'Act {i} / {n} · {title}', banner_pre:'⚠ Cost of the last act: ', banner_timeout:'You froze. The time burned away.', banner_fallback:'Your wrong call had consequences.',
@@ -729,7 +732,8 @@ WF10:"Cannot leave home: shelter in the room farthest from the fire with two way
 };
 
 /* ══════════ SYSTEM PROMPTS ══════════ */
-const LOOK_SYSTEM = `你是应急安全观察员。分析这张室内空间照片，把画面分成 3x3 九宫格（1=左上，2=上中，3=右上，4=左中，5=中心，6=右中，7=左下，8=下中，9=右下）。找出与当前情景相关的危险物、可以躲避的安全点、出口（门、走廊、窗）。如果档案里有宠物，额外找出宠物可能躲藏的地方（床底、沙发下、柜子后）。只描述照片里能看到的东西，不要猜测看不到的东西。只返回 JSON：
+const LOOK_SYSTEM = `你是应急安全观察员。分析这张室内空间照片，把画面分成 3x3 九宫格（1=左上，2=上中，3=右上，4=左中，5=中心，6=右中，7=左下，8=下中，9=右下）。找出与当前情景相关的危险物、可以躲避的安全点、出口（门、走廊、窗）。如果档案里有宠物，额外找出宠物可能躲藏的地方（床底、沙发下、柜子后）。只描述照片里能看到的东西，不要猜测看不到的东西。
+命名纪律：门和窗按画面里的实际材质与类型命名（玻璃推拉门、玻璃门、木门、落地窗……）。画面里是玻璃门就写"玻璃门/玻璃推拉门"，不要写成"前门/大门"。玻璃门和大窗一律同时列入 hazards（地震易碎、山火热辐射易炸裂）；若玻璃门是唯一可见的出口，exits 里仍写它的真实名字，不要美化。grid 必须是该物体在画面中的实际格位，先看清再标。只返回 JSON：
 {"space_type":"","summary":"一句话描述","hazards":[{"name":"","grid":1,"risk":"high|mid|low","reason":""}],"safe_spots":[{"name":"","grid":1,"why":""}],"exits":[{"name":"","grid":1}],"pet_hide_spots":[{"name":"","grid":1}]}`;
 
 const DIRECTOR_SYSTEM = `你是应急演练导演。基于这个真实空间和用户档案，写一个 3 幕的分支演练剧本，用第二人称"你"，每幕 1-2 句，紧张但克制，不渲染血腥。
@@ -759,7 +763,8 @@ const COMMANDER_SYSTEM = `你是应急指挥官。用户正处在真实灾害中
 - 不渲染恐慌，不编造空间里不存在的东西。只返回 JSON：
 {"headline":"","steps":[{"n":1,"text":"","rule_id":""}],"aftershock_note":"","pet_note":""}`;
 
-const LOOK_SYSTEM_EN = `You are an emergency-safety Look agent. Analyze this indoor photo and divide the frame into a 3x3 grid (1=top-left, 2=top-center, 3=top-right, 4=mid-left, 5=center, 6=mid-right, 7=bottom-left, 8=bottom-center, 9=bottom-right). Find hazards relevant to the scenario, safe spots to take cover, exits (doors, corridors, windows). If the profile lists pets, also find likely pet hiding spots (under beds, under sofas, behind cabinets). Describe only what is visible in the photo; never guess unseen things. Return JSON only:
+const LOOK_SYSTEM_EN = `You are an emergency-safety Look agent. Analyze this indoor photo and divide the frame into a 3x3 grid (1=top-left, 2=top-center, 3=top-right, 4=mid-left, 5=center, 6=mid-right, 7=bottom-left, 8=bottom-center, 9=bottom-right). Find hazards relevant to the scenario, safe spots to take cover, exits (doors, corridors, windows). If the profile lists pets, also find likely pet hiding spots (under beds, under sofas, behind cabinets). Describe only what is visible in the photo; never guess unseen things.
+Naming discipline: name doors and windows by their actual material and type as seen (sliding glass door, glass door, solid wood door, floor-to-ceiling window...). If it is a glass door, call it a glass door — never "front door" or "main entry". Glass doors and big windows are hazards (they shatter in quakes and burst under radiant heat): always list them in hazards; if a glass door is the only visible way out, keep its true name in exits as well. Each grid number must be the cell where the object actually appears — look carefully before assigning. Return JSON only:
 {"space_type":"","summary":"one sentence","hazards":[{"name":"","grid":1,"risk":"high|mid|low","reason":""}],"safe_spots":[{"name":"","grid":1,"why":""}],"exits":[{"name":"","grid":1}],"pet_hide_spots":[{"name":"","grid":1}]}`;
 
 const DIRECTOR_SYSTEM_EN = `You are an emergency-drill Director. Based on this real space and the user profile, write a 3-act branching drill script in second person ("you"), 1-2 sentences per act, tense but restrained, never gory.
@@ -796,7 +801,7 @@ function sysCommander(){ return LANG==='en'?COMMANDER_SYSTEM_EN:COMMANDER_SYSTEM
 /* ══════════ DEMO JSON ══════════ */
 const DEMO_LOOK = {
 earthquake: {"space_type":"会议室","summary":"一间有长桌、落地窗和吊灯的会议室","hazards":[{"name":"落地窗","grid":3,"risk":"high","reason":"地震时玻璃可能碎裂"},{"name":"吊灯/投影仪","grid":2,"risk":"high","reason":"悬挂物可能掉落"},{"name":"靠墙书架","grid":4,"risk":"mid","reason":"未固定可能倾倒"}],"safe_spots":[{"name":"实木长桌下","grid":5,"why":"可以掩护头颈"},{"name":"内侧墙角","grid":7,"why":"远离窗户和悬挂物"}],"exits":[{"name":"会议室门","grid":9}],"pet_hide_spots":[]},
-wildfire: {"space_type":"客厅+卧室","summary":"山区住宅的客厅，有大窗朝向山坡，能看到卧室门","hazards":[{"name":"朝山坡的大窗","grid":3,"risk":"high","reason":"山火时热辐射和火星从这里进来"},{"name":"布艺窗帘","grid":2,"risk":"mid","reason":"易燃"}],"safe_spots":[{"name":"门口（航空箱存放处）","grid":9,"why":"最快的撤离路径"}],"exits":[{"name":"前门","grid":9}],"pet_hide_spots":[{"name":"床底","grid":7},{"name":"沙发下","grid":4}]}
+wildfire: {"space_type":"客厅+卧室","summary":"山区住宅的客厅，右上是朝山坡的大窗，右下是玻璃推拉门，能看到卧室门","hazards":[{"name":"朝山坡的大窗","grid":3,"risk":"high","reason":"山火时热辐射和火星从这里进来"},{"name":"布艺窗帘","grid":2,"risk":"mid","reason":"易燃"},{"name":"玻璃推拉门","grid":9,"risk":"mid","reason":"玻璃易碎：地震会碎裂、山火热辐射会炸裂，通过时护头、不停留"}],"safe_spots":[{"name":"门口（航空箱存放处）","grid":9,"why":"最快的撤离路径"}],"exits":[{"name":"玻璃推拉门","grid":9}],"pet_hide_spots":[{"name":"床底","grid":7},{"name":"沙发下","grid":4}]}
 };
 const DEMO_DRILL = {
 earthquake: {"title":"地震：就在这间屋子里","prologue":"","acts":[
@@ -838,10 +843,10 @@ wildfire: {"headline":"此刻 3 步：现在就走","steps":[
   {"n":3,"text":"路上不回头、不回去拿东西；烟浓就关窗、开内循环。","rule_id":"WF5"}],
   "aftershock_note":"","pet_note":"先抓够得着的猫；剩下的躲藏位置写进消防员卡，不要回去找。"}
 };
-const DEMO_HOUSEHOLD_PLAN = {"title":"我家的撤离准备清单","items":["5 个航空箱放在前门旁","红旗警告当天把 5 只猫提前关进同一个房间","应急包：猫粮和水、药物、宠物病历、证件、手电、现金","记下疏散区编号，订阅 AC Alert，手机不关机","车里保持至少半箱油，规划两条下山路线","收到撤离警告：立刻走，不等撤离令"]};
+const DEMO_HOUSEHOLD_PLAN = {"title":"我家的撤离准备清单","items":["5 个航空箱放在玻璃推拉门（撤离出口）旁","红旗警告当天把 5 只猫提前关进同一个房间","应急包：猫粮和水、药物、宠物病历、证件、手电、现金","记下疏散区编号，订阅 AC Alert，手机不关机","车里保持至少半箱油，规划两条下山路线","收到撤离警告：立刻走，不等撤离令"]};
 const DEMO_LOOK_EN = {
 earthquake: {"space_type":"Meeting room","summary":"A meeting room with a long table, floor-to-ceiling window and pendant light","hazards":[{"name":"Floor-to-ceiling window","grid":3,"risk":"high","reason":"Glass can shatter in a quake"},{"name":"Pendant light / projector","grid":2,"risk":"high","reason":"Hanging objects can fall"},{"name":"Bookshelf against wall","grid":4,"risk":"mid","reason":"Unanchored, can tip over"}],"safe_spots":[{"name":"Under the solid long table","grid":5,"why":"Covers head and neck"},{"name":"Interior wall corner","grid":7,"why":"Away from windows and hanging objects"}],"exits":[{"name":"Meeting room door","grid":9}],"pet_hide_spots":[]},
-wildfire: {"space_type":"Living room + bedroom","summary":"Hill-home living room with a big window facing the slope; bedroom door visible","hazards":[{"name":"Slope-facing big window","grid":3,"risk":"high","reason":"Radiant heat and embers enter here"},{"name":"Fabric curtains","grid":2,"risk":"mid","reason":"Flammable"}],"safe_spots":[{"name":"Entryway (carrier storage)","grid":9,"why":"Fastest evacuation path"}],"exits":[{"name":"Front door","grid":9}],"pet_hide_spots":[{"name":"Under the bed","grid":7},{"name":"Under the sofa","grid":4}]}
+wildfire: {"space_type":"Living room + bedroom","summary":"Hill-home living room: slope-facing big window top-right, sliding glass door bottom-right, bedroom door visible","hazards":[{"name":"Slope-facing big window","grid":3,"risk":"high","reason":"Radiant heat and embers enter here"},{"name":"Fabric curtains","grid":2,"risk":"mid","reason":"Flammable"},{"name":"Sliding glass door","grid":9,"risk":"mid","reason":"Glass shatters in a quake and bursts under radiant heat; pass quickly, protect your head, don't linger"}],"safe_spots":[{"name":"Entryway (carrier storage)","grid":9,"why":"Fastest evacuation path"}],"exits":[{"name":"Sliding glass door","grid":9}],"pet_hide_spots":[{"name":"Under the bed","grid":7},{"name":"Under the sofa","grid":4}]}
 };
 const DEMO_DRILL_EN = {
 earthquake: {"title":"Earthquake: inside this very room","prologue":"","acts":[
@@ -883,7 +888,7 @@ wildfire: {"headline":"Your 3 steps now: leave now","steps":[
   {"n":3,"text":"Never turn back or re-enter for things; if smoke thickens, windows up, AC on recirculate.","rule_id":"WF5"}],
   "aftershock_note":"","pet_note":"Catch the cats you can reach; write the hiding spots of the rest onto the fire-crew card. Do not go back for them."}
 };
-const DEMO_HOUSEHOLD_PLAN_EN = {"title":"Our home evacuation prep checklist","items":["Stage 5 carriers by the front door","On red-flag days, confine all 5 cats to one room early","Go-bag: cat food and water, meds, pet medical records, IDs, flashlight, cash","Write down the evacuation zone ID, subscribe to AC Alert, keep the phone on","Keep the car at least half a tank; plan two downhill routes","Evacuation WARNING arrives: leave immediately, do not wait for the ORDER"]};
+const DEMO_HOUSEHOLD_PLAN_EN = {"title":"Our home evacuation prep checklist","items":["Stage 5 carriers by the sliding glass door (our exit)","On red-flag days, confine all 5 cats to one room early","Go-bag: cat food and water, meds, pet medical records, IDs, flashlight, cash","Write down the evacuation zone ID, subscribe to AC Alert, keep the phone on","Keep the car at least half a tank; plan two downhill routes","Evacuation WARNING arrives: leave immediately, do not wait for the ORDER"]};
 function demoLook(sc){ return LANG==='en'?DEMO_LOOK_EN[sc]:DEMO_LOOK[sc]; }
 function demoDrill(sc){ return LANG==='en'?DEMO_DRILL_EN[sc]:DEMO_DRILL[sc]; }
 function demoCommander(sc){ return LANG==='en'?DEMO_COMMANDER_EN[sc]:DEMO_COMMANDER[sc]; }
@@ -1126,7 +1131,10 @@ function renderEmergCd(){
 
 /* ══════════ OFFLINE CARDS ══════════ */
 function offlineRaw(){
-  let raw={}; try{ raw=JSON.parse(localStorage.getItem('offline_cards')||'{}'); }catch(e){ raw={}; }
+  let txt=localStorage.getItem('offline_cards')||'{}';
+  const fixed=txt.split('前门').join('玻璃推拉门').split('by the front door').join('by the sliding glass door').split('Front door').join('Sliding glass door').split('front door').join('sliding glass door');
+  if(fixed!==txt) localStorage.setItem('offline_cards',fixed);
+  let raw={}; try{ raw=JSON.parse(fixed); }catch(e){ raw={}; }
   let migrated=false;
   for(const sc of Object.keys(raw)){ if(raw[sc] && raw[sc].steps){ raw[sc]={zh:raw[sc]}; migrated=true; } }
   if(migrated) localStorage.setItem('offline_cards',JSON.stringify(raw));
@@ -1503,6 +1511,7 @@ function renderLook(){
   $('lookWrap').innerHTML=gridOverlayHTML(S.photo,lookItems());
   $('lookSpaceType').textContent=S.look.space_type||'';
   $('lookSummary').textContent=S.look.summary||'';
+  $('lookDemoNote').classList.toggle('hidden', !(S.lookSource!=='ai' && S.photo && !S.photoPlaceholder));
   const L=S.look;
   const groups=[
     {title:t('look_haz'),color:'var(--danger)',ic:'alert',rows:(L.hazards||[]).map(h=>({name:h.name,grid:h.grid,note:`[${I18N[LANG]['risk_'+h.risk]||h.risk}] ${h.reason||''}`}))},
