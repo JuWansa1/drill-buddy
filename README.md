@@ -1,5 +1,7 @@
 # Drill Buddy · 应急与训练
 
+**在线演示 Live demo → https://juwansa1.github.io/drill-buddy/**
+
 **拍一张房间照片 → AI 找出隐患 → 生成个性化应急演练 → 复盘并把经验变成离线应急卡。**
 
 A photo-in, AI-powered emergency drill app: snap your room, get a hazard scan, play a scored personalized drill (earthquake / wildfire), and keep an offline emergency card built from your own practice. Built for a 40-minute hackathon with Qoder.
