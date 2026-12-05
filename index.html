@@ -70,7 +70,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .opt-btn.picked-bad{border-color:var(--danger);background:rgba(239,68,68,.15)}
 .opt-btn.reveal-good{border-color:var(--safe)}
 .e-full{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:20px}
-#tabEmerg{min-height:100%;display:flex;flex-direction:column}
+#tabEmerg:not(.hidden){min-height:100%;display:flex;flex-direction:column}
 #tabEmerg>.e-full{flex:1}
 .gridcell{position:relative;border:1px solid rgba(255,255,255,.28)}
 .gridnum{position:absolute;top:2px;left:4px;font-size:10px;color:rgba(255,255,255,.55);font-weight:700;text-shadow:0 1px 2px #000}
@@ -163,6 +163,7 @@ details>summary{list-style:none;cursor:pointer} details>summary::-webkit-details
               <div id="eHomeOffline" class="space-y-2"></div>
             </div>
             <p class="text-[11px] text-[#5b6878] leading-relaxed text-center" data-i18n="home_disclaimer">本工具为演练与应急辅助，不替代官方警报与消防指挥。听到官方撤离令，以官方为准。</p>
+            <p class="text-center" id="appLinkWrap"><a href="app.html" class="text-[11px] font-bold underline" style="color:var(--amber)" data-i18n="home_app_link">安装 App 版 →</a></p>
           </section>
           <!-- quake ask -->
           <section id="eAsk" class="hidden e-full text-center">
@@ -250,37 +251,37 @@ details>summary{list-style:none;cursor:pointer} details>summary::-webkit-details
 
         <!-- ════════ TAB: 训练 ════════ -->
         <div id="tabTrain" class="hidden">
-          <div class="px-4 pt-3">
-            <div class="flex items-center gap-1.5 mb-2">
+          <div class="px-4 pt-3 pb-2 sticky top-0 z-20" style="background:rgba(11,14,19,.95);backdrop-filter:blur(6px)">
+            <div class="flex items-center gap-1.5 mb-1.5">
               <span class="text-[#4ade80]" id="modeTrainIcon"></span>
               <span class="text-[11px] font-extrabold tracking-wide" style="color:#86efac" data-i18n="mode_train">训练模式 · 计分演练，可以犯错</span>
             </div>
-            <div id="stepper" class="flex items-center mb-3"></div>
+            <div id="stepper" class="flex items-center"></div>
           </div>
-          <div class="px-4 pt-3">
-            <button id="trainProfileChip" class="w-full card px-3 py-2.5 flex items-center gap-2 text-left">
+          <div class="px-4 pt-2">
+            <button id="trainProfileChip" class="w-full card px-3 py-2 flex items-center gap-2 text-left">
               <span class="text-[#f5a623]" id="chipIcon"></span>
               <span id="trainProfileText" class="flex-1 text-xs font-bold truncate text-[#c8d2df]"></span>
               <span class="text-[11px] text-[#9aa7b8]" data-i18n="train_chip_edit">修改 ›</span>
             </button>
           </div>
           <!-- setup -->
-          <section id="view-setup" class="p-4 space-y-4 fadein">
+          <section id="view-setup" class="p-4 pt-3 space-y-3 fadein">
             <div class="card p-4">
-              <h1 class="text-[22px] font-extrabold mb-1" data-i18n="setup_h1">拍一张你所在的空间</h1>
-              <p class="text-[#9aa7b8] text-sm mb-3" data-i18n="setup_sub">AI 会看懂这个房间，为你写一场只属于这里的演练。</p>
+              <h1 class="text-lg font-extrabold mb-1" data-i18n="setup_h1">拍一张你所在的空间</h1>
+              <p class="text-[#9aa7b8] text-xs mb-2.5" data-i18n="setup_sub">AI 会看懂这个房间，为你写一场只属于这里的演练。</p>
               <input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden">
-              <button id="btnPhoto" class="btn-primary w-full py-4 text-lg" data-i18n="setup_btn_photo">拍照 / 上传空间照片</button>
+              <button id="btnPhoto" class="btn-primary w-full py-3 text-base" data-i18n="setup_btn_photo">拍照 / 上传空间照片</button>
               <div id="photoPreviewWrap" class="hidden mt-3 relative">
-                <img id="photoPreview" class="w-full rounded-xl border border-[#2a3546]" alt="space photo preview" data-i18n-alt="alt_photo_preview">
+                <img id="photoPreview" class="w-full rounded-xl border border-[#2a3546]" style="max-height:180px;object-fit:cover" alt="space photo preview" data-i18n-alt="alt_photo_preview">
                 <button id="btnRephoto" class="absolute top-2 right-2 chip" style="background:rgba(0,0,0,.65);color:#fff" data-i18n="setup_rephoto">更换</button>
               </div>
             </div>
-            <div class="card p-4">
-              <h2 class="font-bold text-lg mb-3" data-i18n="setup_scen">选择情景</h2>
-              <div class="grid grid-cols-2 gap-3" id="scenGrid"></div>
+            <div class="card p-3">
+              <h2 class="font-bold text-base mb-2" data-i18n="setup_scen">选择情景</h2>
+              <div class="grid grid-cols-2 gap-2.5" id="scenGrid"></div>
             </div>
-            <button id="btnStart" class="btn-primary w-full py-4 text-xl" data-i18n="setup_start">开始观察 →</button>
+            <button id="btnStart" class="btn-primary w-full py-3.5 text-lg sticky bottom-3 z-10" style="box-shadow:0 8px 28px rgba(0,0,0,.55)" data-i18n="setup_start">开始观察 →</button>
             <p id="setupHint" class="text-center text-sm text-[#9aa7b8] hidden" data-i18n="setup_hint">请先上传一张空间照片（演示模式下可直接开始）</p>
             <p class="text-[11px] text-[#5b6878] text-center leading-relaxed" data-i18n="setup_privacy">请只拍空间，不要拍人脸。本工具为演练辅助，不替代学校或消防部门的正式培训。</p>
           </section>
@@ -300,7 +301,7 @@ details>summary{list-style:none;cursor:pointer} details>summary::-webkit-details
               <p id="lookSummary" class="mt-3 text-sm text-[#c8d2df]"></p>
             </div>
             <div id="lookLists" class="space-y-3"></div>
-            <button id="btnDrill" class="btn-primary w-full py-4 text-xl" data-i18n="look_btn_drill">开始演练</button>
+            <button id="btnDrill" class="btn-primary w-full py-4 text-xl sticky bottom-3 z-10" style="box-shadow:0 8px 28px rgba(0,0,0,.55)" data-i18n="look_btn_drill">开始演练</button>
           </section>
           <!-- drill -->
           <section id="view-drill" class="hidden fadein p-4">
@@ -448,6 +449,7 @@ step_photo:'拍照', step_look:'观察', step_drill:'演练', step_debrief:'复�
 aria_lang:'切换语言', alt_photo:'空间照片', alt_photo_preview:'空间照片预览', lang_translating:'正在把 AI 内容翻译成中文…',
 home_off_title:'来自你的训练', home_off_empty:'完成一次训练后，这里会存下针对你家/这个空间的离线应急卡与撤离清单。断网、AI 超时都能用。',
 home_disclaimer:'本工具为演练与应急辅助，不替代官方警报与消防指挥。听到官方撤离令，以官方为准。',
+home_app_link:'安装 App 版 →',
 ask_h1:'还在摇晃吗？', ask_sub:'先确认状态，再决定下一步。', ask_still:'还在晃', ask_stopped:'停了',
 hold_h1:'放下手机。<br>趴下、掩护、抓牢。', hold_sub:'躲到结实的桌子下抓住桌腿；没有桌子就靠内墙蹲下，护住头颈。摇晃时不要往外跑。', hold_stopped:'停了',
 ephoto_h1:'拍一张你现在的空间', ephoto_sub:'观察员会认出这间屋子的出口和危险位置。没有照片也可以跳过。',
@@ -521,6 +523,7 @@ step_photo:'Photo', step_look:'Look', step_drill:'Drill', step_debrief:'Debrief'
 aria_lang:'Switch language', alt_photo:'Space photo', alt_photo_preview:'Space photo preview', lang_translating:'Translating AI content into English…',
 home_off_title:'From your drills', home_off_empty:'Finish one drill and an offline emergency card + evacuation checklist for your home / this space is saved here. Works with no network and when AI times out.',
 home_disclaimer:'Drill and emergency aid only — not a replacement for official alerts or fire command. If an official evacuation order arrives, follow it.',
+home_app_link:'Get the app version →',
 ask_h1:'Is it still shaking?', ask_sub:'Confirm the state first, then decide the next move.', ask_still:'Still shaking', ask_stopped:'It stopped',
 hold_h1:'Put the phone down.<br>Drop. Cover. Hold on.', hold_sub:'Get under a sturdy table and hold a leg; no table? Crouch by an interior wall, protect head and neck. Do not run outside while it shakes.', hold_stopped:'It stopped',
 ephoto_h1:'Photograph the space you are in', ephoto_sub:'The Look agent will spot exits and hazards in this room. No photo? You can skip.',

@@ -1,55 +1,68 @@
-# Drill Buddy · 应急与训练
+# Drill Buddy
 
-**在线演示 Live demo → https://juwansa1.github.io/drill-buddy/**
+**Snap a photo of your room → AI scans it for hazards → play a scored, personalized emergency drill → keep an offline emergency card built from your own practice.**
 
-**拍一张房间照片 → AI 找出隐患 → 生成个性化应急演练 → 复盘并把经验变成离线应急卡。**
+Live demo: **https://juwansa1.github.io/drill-buddy/**
+App version (installable PWA): **https://juwansa1.github.io/drill-buddy/app.html**
 
-A photo-in, AI-powered emergency drill app: snap your room, get a hazard scan, play a scored personalized drill (earthquake / wildfire), and keep an offline emergency card built from your own practice. Built for a 40-minute hackathon with Qoder.
+Built for a 40-minute hackathon, end to end, with Qoder.
 
-## 功能 Features
+## Two versions
 
-- 📱 **手机 App 原型**：桌面端 390×844 手机框 + 外置 Agent 工作流日志；移动端全屏
-- 🚨 **应急 tab**：地震「还在摇晃吗？」→ 趴下掩护抓牢全屏指令 → 此刻 3 步；山火 5:00 撤离倒计时、宠物清点、预填 SMS、消防员全屏信息卡、911 直拨
-- 🎯 **训练 tab**：拍照 → ① 观察员 Look → ② 导演 Director（按 RUBRIC EQ1–6 / WF1–10 出题）→ 计分演练（答错 -30 / 超时 -40，烟雾逐幕加浓）→ ③ 教练 Coach 复盘
-- 🧠 **弱项记忆**：答错的规则写入 localStorage，下次演练优先出；离线应急卡存本机，断网可用
-- 🌐 **中英一键切换**：全部界面、预设档案、日志即时切换；AI 生成内容自动翻译
-- 🛟 **诚实降级**：无 API key / 超时 / 失败 → 内置示例数据或离线卡，明确标注来源，演练全程零 AI 延迟
+| File | What it is |
+|---|---|
+| `index.html` | Web prototype: a 390×844 phone frame on desktop with the live Agent workflow log beside it; fullscreen on mobile. Best for presenting the AI workflow. |
+| `app.html` | App version: native-feel fullscreen layout, safe-area support, bottom tab bar, collapsible Agent log drawer, and a PWA manifest — add it to your home screen and it launches like a native app. Best for actual phone use. |
 
-## 运行 Run
+Both share the same engine, AI roles, rubric, demo data, and bilingual UI.
 
-无需构建、无后端、单文件：
+## Features
+
+- **Emergency tab** — Earthquake: "Still shaking?" → fullscreen Drop-Cover-Hold-On instruction → your 3 steps right now. Wildfire: 5:00 evacuation countdown, pet roll call, prefilled SMS, fullscreen fire-crew info card, one-tap 911.
+- **Drill tab** — Photo → ① Look (hazard scan on a 3×3 grid) → ② Director writes a 3-act drill from the rubric (EQ1–6 / WF1–10) and your weak rules → scored play (wrong −30, timeout −40, smoke thickens each act) → ③ Coach debrief. The 4-stage stepper and the primary action stay on screen — no scrolling to find them.
+- **Memory** — missed rules are stored locally and prioritized in the next drill; the offline emergency card is saved on-device and works without a network.
+- **Bilingual** — one-tap 中文 / English switch across every surface, including open overlays, presets, and logs. AI-generated content is auto-translated on switch.
+- **Honest fallbacks** — no API key, timeout, or failure → built-in sample data or your offline card, clearly labeled. The drill itself runs entirely in the frontend with zero AI latency.
+- **Agent workflow log** — every AI step is visible with its inputs, outputs, and raw JSON, per tab.
+
+## Run locally
+
+No build step, no backend, single file per version:
 
 ```bash
-# 方式一：直接用浏览器打开
-open index.html
-
-# 方式二：本地服务（推荐）
 python3 -m http.server 8642
-# 访问 http://localhost:8642
+# open http://localhost:8642          (web prototype)
+# open http://localhost:8642/app.html (app version)
 ```
 
-不填 key 也能完整体验（自动使用内置示例数据，标注「示例数据」）。
+Everything works without an API key (labeled sample data).
 
-## 接入真实 AI（可选）
+## Connect a real model (optional)
 
-编辑 `index.html` 顶部的 `CONFIG`：
+Edit `CONFIG` at the top of the `<script>` in either file:
 
 ```js
 const CONFIG = {
   API_BASE: "https://api.anthropic.com/v1",
-  API_KEY: "",   // 填入你的 key（仅存于本页内存，不上传任何第三方）
+  API_KEY: "",   // your key — kept in page memory only, never sent anywhere else
   MODEL: "claude-sonnet-4-5",
   DEMO_MODE: false,
 };
 ```
 
-兼容任何 OpenAI 格式的 `/chat/completions` 端点（改 `API_BASE` / `MODEL` 即可）。
-⚠️ 浏览器直连意味着 key 暴露在前端，仅适合本地演示，勿部署带 key 的公开版本。
+Any OpenAI-compatible `/chat/completions` endpoint works — change `API_BASE` and `MODEL`.
+⚠️ Direct browser calls expose the key in the frontend. Local demos only; never deploy a public build with a key inside.
 
-## 技术栈
+## Install as an app
 
-单文件 vanilla JS + Tailwind CDN · Canvas 图片压缩 · `response_format: json_object` · AbortController 超时 + 重试 · localStorage 档案/弱项/历史/离线卡
+Open `app.html` on your phone:
+- **Android / Chrome**: tap the in-app "Install" card, or browser menu → Install app.
+- **iOS / Safari**: Share → Add to Home Screen.
 
-## Hackathon
+## Stack
 
-40 分钟限时构建，全程由 Qoder 完成：PRD → 四个 AI 角色设计（Look / Director / Coach / Commander）→ 实现 → 浏览器实测迭代。右侧 Agent 日志实时展示每一步的输入输出与原始 JSON。
+Single-file vanilla JS + Tailwind CDN · canvas image compression · `response_format: json_object` · AbortController timeouts + retry · localStorage for profile, weak rules, history, and offline cards · PWA manifest.
+
+## Hackathon story
+
+40-minute timebox. Qoder handled the whole loop: PRD → four AI role designs (Look / Director / Coach / Commander) → implementation → browser-tested iteration. The Agent log panel shows each step's I/O live, so the AI workflow is part of the demo, not hidden behind it.

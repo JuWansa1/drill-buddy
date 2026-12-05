@@ -1,0 +1,16 @@
+{
+  "name": "Drill Buddy — Emergency & Drill",
+  "short_name": "Drill Buddy",
+  "description": "Snap your room, scan hazards with AI, play a scored emergency drill, and keep an offline emergency card built from your own practice.",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07090d",
+  "theme_color": "#0b0e13",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
