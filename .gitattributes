@@ -1,0 +1,7 @@
+# Generated build outputs (sources: index.html + app.js + tools/build-app.mjs)
+app.html linguist-generated=true
+native/www/index.html linguist-generated=true
+native/www/app.js linguist-generated=true
+native/www/manifest.webmanifest linguist-generated=true
+native/www/*.png linguist-generated=true
+package-lock.json linguist-generated=true

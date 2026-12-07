@@ -27,7 +27,7 @@ Both share the same engine, AI roles, rubric, demo data, and bilingual UI.
 
 ## Run locally
 
-No build step, no backend, single file per version:
+No build step, no backend. Both versions are thin HTML shells around one shared application script, `app.js`:
 
 ```bash
 python3 -m http.server 8642
@@ -37,9 +37,11 @@ python3 -m http.server 8642
 
 Everything works without an API key (labeled sample data).
 
+`app.html` is generated from `index.html` (app-shell CSS, PWA meta, install card) by `node tools/build-app.mjs`; all application logic, i18n and demo data live in `app.js`. The native bundle (`native/www/`) is generated from `app.html` by `native/sync-www.mjs`.
+
 ## Connect a real model (optional)
 
-Edit `CONFIG` at the top of the `<script>` in either file:
+Edit `CONFIG` at the top of `app.js`:
 
 ```js
 const CONFIG = {
