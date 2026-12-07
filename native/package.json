@@ -1,0 +1,22 @@
+{
+  "name": "drill-buddy-native",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor native shell for Drill Buddy (Android APK / iOS Xcode project)",
+  "scripts": {
+    "sync": "node sync-www.mjs",
+    "android": "npm run sync && cap sync android && cd android && ./gradlew assembleDebug",
+    "ios": "npm run sync && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/haptics": "^7.0.0",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

@@ -1275,6 +1275,14 @@ $('ePhotoInput').onchange=async e=>{
 $('btnEPhotoGo').onclick=()=>runCommander();
 $('btnESkip').onclick=()=>{ E.photo=null; runCommander(); };
 $('btnEHome').onclick=()=>{ stopEmergCd(); showE('eHome'); renderEHome(); };
+window.dbBack=function(){
+  if(!$('profilePage').classList.contains('hidden')){ closeProfile(); return true; }
+  if(!$('cardViewer').classList.contains('hidden')){ $('btnCardClose').click(); return true; }
+  if(!$('ffOverlay').classList.contains('hidden')){ $('btnFFClose').click(); return true; }
+  if(activeTab==='emerg'){ if(E.step!=='eHome'){ $('btnEHome').click(); return true; } return false; }
+  if(S.view==='look'){ setView('setup'); return true; }
+  return false;
+};
 
 async function runCommander(){
   showE('eSteps');
@@ -1609,7 +1617,7 @@ function refreshDrillFeedback(){
     if(b.dataset.opt===correctOpt.id&&last.result!=='correct')b.classList.add('reveal-good');
   });
 }
-function flash(color){ const f=$('flash');f.style.background=color;f.classList.remove('go');void f.offsetWidth;f.classList.add('go'); }
+function flash(color,kind){ const f=$('flash');f.style.background=color;f.classList.remove('go');void f.offsetWidth;f.classList.add('go'); if(window.dbHaptic)window.dbHaptic(kind||(color.indexOf('239,68,68')>=0?'bad':'good')); }
 function choose(optId){
   if(S.answered)return; S.answered=true;
   stopDrillCd(); DCD.paused=false; clearAdvance();

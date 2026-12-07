@@ -59,6 +59,24 @@ Open `app.html` on your phone:
 - **Android / Chrome**: tap the in-app "Install" card, or browser menu → Install app.
 - **iOS / Safari**: Share → Add to Home Screen.
 
+## Native Android app (APK)
+
+A real native package lives in `native/` — a Capacitor shell around the same app, with:
+- bundled Tailwind (fully offline UI), native splash screen, adaptive app icon, dark status/navigation bars, portrait lock
+- native haptics on drill feedback (success / error), hardware back button mapped to in-app navigation (overlays → steps → home, then minimize)
+- prebuilt debug APK attached to the [GitHub release](https://github.com/JuWansa1/drill-buddy/releases) — download and install on any Android phone (enable "install unknown apps")
+
+Build it yourself (needs JDK 21 + Android SDK 35):
+
+```bash
+cd native
+npm install
+npm run android        # syncs www/ from ../app.html, then gradlew assembleDebug
+# APK: native/android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+iOS native: on a Mac with Xcode + CocoaPods, `npm i @capacitor/ios && npx cap add ios && npx cap open ios`. Until then, iPhone users get the same experience via the installable PWA above.
+
 ## Stack
 
 Single-file vanilla JS + Tailwind CDN · canvas image compression · `response_format: json_object` · AbortController timeouts + retry · localStorage for profile, weak rules, history, and offline cards · PWA manifest.

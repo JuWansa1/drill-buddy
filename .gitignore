@@ -1,1 +1,9 @@
 vibe_images/
+native/node_modules/
+native/android/.gradle/
+native/android/build/
+native/android/app/build/
+native/android/local.properties
+native/android/capacitor-cordova-android-plugins/build/
+native/ios/App/Pods/
+native/www/vendor/
