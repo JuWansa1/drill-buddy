@@ -3,7 +3,7 @@
 const CONFIG = {
   API_BASE: "https://api.anthropic.com/v1",
   API_KEY: "",
-  MODEL: "claude-sonnet-4-5",
+  MODEL: "claude-sonnet-5-5",
   DEMO_MODE: false,
 };
 
@@ -197,7 +197,6 @@ function applyLang(){
   $('btnEPhoto').textContent = E.photo?t('ephoto_change'):t('ephoto_btn');
   if(S.lookSource==='demo' && S.look) S.look=demoLook(S.scenario);
   if(E.step==='eSteps' && E.card){
-    if(E.lookSrc==='demo') E.look=demoLook(E.scenario);
     if(E.src==='demo') E.card=demoCommander(E.scenario);
     else if(E.src==='offline'){
       const oc=offlineCardLang(E.scenario);
@@ -548,6 +547,13 @@ function renderLog(){
 }
 
 /* ══════════ AI ══════════ */
+// Claude may wrap JSON in ```json fences or add a sentence around it; take the outermost {...}.
+function parseJSONLoose(txt){
+  const s=String(txt||'').replace(/```(?:json)?/gi,'');
+  const a=s.indexOf('{'), b=s.lastIndexOf('}');
+  if(a<0||b<=a) throw new Error('no JSON object in reply: '+s.slice(0,200));
+  return JSON.parse(s.slice(a,b+1));
+}
 async function callAI(system,userContent,getFallback,validate,timeoutMs,fallbackSource){
   timeoutMs = timeoutMs||20000; fallbackSource = fallbackSource||'demo';
   if(CONFIG.DEMO_MODE || !CONFIG.API_KEY) return {data:getFallback(),demo:fallbackSource==='demo',source:fallbackSource};
@@ -559,15 +565,23 @@ async function callAI(system,userContent,getFallback,validate,timeoutMs,fallback
         method:'POST',signal:ctrl.signal,
         headers:{'Content-Type':'application/json','Authorization':'Bearer '+CONFIG.API_KEY,
           'anthropic-dangerous-direct-browser-access':'true'},
-        body:JSON.stringify({model:CONFIG.MODEL,max_tokens:4096,response_format:{type:'json_object'},
+        body:JSON.stringify({model:CONFIG.MODEL,max_tokens:4096,
           messages:[{role:'system',content:system},{role:'user',content:userContent}]})});
       clearTimeout(to);
-      if(!res.ok) throw new Error('HTTP '+res.status);
+      if(!res.ok){
+        const body=await res.text().catch(()=>'');
+        const err=new Error('HTTP '+res.status+' '+body.slice(0,300));
+        if(res.status>=400&&res.status<500&&res.status!==429) err.noRetry=true;
+        throw err;
+      }
       const j=await res.json();
-      const data=JSON.parse(j.choices[0].message.content);
-      if(validate && !validate(data)) throw new Error('invalid shape');
+      const data=parseJSONLoose(j.choices[0].message.content);
+      if(validate && !validate(data)) throw new Error('invalid shape: '+JSON.stringify(data).slice(0,300));
       return {data,demo:false,source:'ai'};
-    }catch(e){}
+    }catch(e){
+      console.warn('[callAI] attempt '+(a+1)+' failed, model='+CONFIG.MODEL+':', e&&e.name==='AbortError'?'timeout '+timeoutMs+'ms':e);
+      if(e&&e.noRetry) break;
+    }
   }
   return {data:getFallback(),demo:false,source:fallbackSource};
 }
@@ -876,7 +890,7 @@ async function runCommander(){
       [{type:'text',text:`Scenario: ${scenName(E.scenario)} (real disaster in progress)\nUser profile: ${JSON.stringify(S.profile)}`},
        {type:'image_url',image_url:{url:E.photo}}],
       ()=>demoLook(E.scenario), d=>Array.isArray(d.hazards), 8000);
-    E.look=lk.data; E.lookSrc=lk.source;
+    E.look=lk.source==='ai'?lk.data:null; E.lookSrc=lk.source; // demo look describes a different room
     const n=k=>(lk.data[k]||[]).length;
     logStep('emerg','e-look','camera','log_look','log_look_found','done',lk.data,lk.source,
       {h:n('hazards'),s:n('safe_spots'),e:n('exits'),p:n('pet_hide_spots')});
@@ -1111,7 +1125,7 @@ async function startDrill(){
   const {data,source}=await callAI(sysDirector(),
     JSON.stringify({scenario:scenName(S.scenario),profile:S.profile,look:S.look,rubric:rubric(S.scenario),weak_rules:S.weak}),
     ()=>demoDrill(S.scenario),
-    d=>Array.isArray(d.acts)&&d.acts.length>=3&&d.acts.every(a=>Array.isArray(a.options)&&a.options.length===3),20000,'demo');
+    d=>Array.isArray(d.acts)&&d.acts.length>=3&&d.acts.every(a=>Array.isArray(a.options)&&a.options.length===3&&a.options.filter(o=>o&&o.correct===true).length===1),20000,'demo');
   S.drill=data; S.drillSource=source;
   logStep('train','director','target','log_dir','log_dir_done','done',data,source,
     {weak:weakIds.join(', '),n:data.acts.length,title:data.title||''});
@@ -1250,7 +1264,8 @@ async function finishDrill(){
   localStorage.setItem('weak_rules',JSON.stringify(S.weak));
   S.history.push({t:Date.now(),scenario:S.scenario,score:S.score,weak:data.weak_rules||[]});
   localStorage.setItem('history',JSON.stringify(S.history));
-  saveOfflineCard(S.scenario,S.look,data.household_plan);
+  // Only real AI output about THIS room goes into the offline card; demo data describes a different room.
+  saveOfflineCard(S.scenario, S.lookSource==='ai'?S.look:null, source==='ai'?data.household_plan:null);
   logStep('train','coach','cpu','log_coach','log_coach_done','done',data,source,{weak:(data.weak_rules||[]).join(', ')});
   logStep('train','adapt','target','log_adapt','log_adapt_sub','done',S.weak,
     null,{weak:Object.keys(S.weak).filter(k=>S.weak[k]>0).join(', ')});

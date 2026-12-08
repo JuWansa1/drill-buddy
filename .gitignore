@@ -7,3 +7,15 @@ native/android/local.properties
 native/android/capacitor-cordova-android-plugins/build/
 native/ios/App/Pods/
 native/www/vendor/
+
+# local secrets (never commit)
+.env
+.env.local
+
+# local test photos (private)
+test_photos/
+
+# local eval outputs
+eval_runs/
+
+__pycache__/
