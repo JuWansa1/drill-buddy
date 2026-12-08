@@ -1,0 +1,592 @@
+{
+ "source": "claude-sonnet-5-5 perception, 2026-12-08 probe",
+ "photo": "test_photos/home-wildfire.jpg",
+ "size": [
+  1280,
+  1707
+ ],
+ "raw": {
+  "space_type": "living_room",
+  "summary": "带木梁斜顶的阳光房式起居空间，左侧和右侧有大面积玻璃门窗，中间是铺满白色毛毯的大沙发，上面有多只猫；后方有挂衣架、电视柜和圆桌。头顶有深色木梁和轨道灯。",
+  "crowd": "none",
+  "seating": "sofa_or_bed",
+  "image_quality": "ok",
+  "objects": [
+   {
+    "id": "obj_1",
+    "label": "木框玻璃对开门（外面是木平台）",
+    "kind": "door",
+    "material": "mixed",
+    "bbox": [
+     160,
+     300,
+     490,
+     870
+    ],
+    "confidence": 0.8,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": true,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "yes"
+    }
+   },
+   {
+    "id": "obj_2",
+    "label": "左上方木框玻璃高窗",
+    "kind": "window",
+    "material": "glass",
+    "bbox": [
+     0,
+     40,
+     520,
+     270
+    ],
+    "confidence": 0.85,
+    "attrs": {
+     "overhead": true,
+     "wall_mounted": true,
+     "tall": true,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_3",
+    "label": "右侧大玻璃窗（上方有卷帘）",
+    "kind": "window",
+    "material": "glass",
+    "bbox": [
+     960,
+     300,
+     1265,
+     850
+    ],
+    "confidence": 0.85,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": true,
+     "tall": true,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_4",
+    "label": "门上方的白色卷帘",
+    "kind": "blinds",
+    "material": "fabric",
+    "bbox": [
+     0,
+     295,
+     470,
+     372
+    ],
+    "confidence": 0.8,
+    "attrs": {
+     "overhead": true,
+     "wall_mounted": true,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": true,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_5",
+    "label": "右侧窗上方的白色卷帘",
+    "kind": "blinds",
+    "material": "fabric",
+    "bbox": [
+     962,
+     255,
+     1260,
+     320
+    ],
+    "confidence": 0.75,
+    "attrs": {
+     "overhead": true,
+     "wall_mounted": true,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": true,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_6",
+    "label": "黑色轨道射灯（多盏）",
+    "kind": "track_light",
+    "material": "metal",
+    "bbox": [
+     595,
+     62,
+     845,
+     190
+    ],
+    "confidence": 0.9,
+    "attrs": {
+     "overhead": true,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_7",
+    "label": "右上角悬挂的灯罩",
+    "kind": "pendant_light",
+    "material": "unknown",
+    "bbox": [
+     1225,
+     335,
+     1280,
+     382
+    ],
+    "confidence": 0.55,
+    "attrs": {
+     "overhead": true,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "unknown",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_8",
+    "label": "挂满衣物的开放式挂衣架",
+    "kind": "clothes_rack",
+    "material": "mixed",
+    "bbox": [
+     500,
+     400,
+     710,
+     760
+    ],
+    "confidence": 0.85,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": true,
+     "tall": true,
+     "heat_or_flame": false,
+     "flammable_soft": true,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_9",
+    "label": "墙角木搁板，上面放着许多瓶装清洁剂",
+    "kind": "other",
+    "material": "wood",
+    "bbox": [
+     700,
+     400,
+     935,
+     485
+    ],
+    "confidence": 0.6,
+    "attrs": {
+     "overhead": true,
+     "wall_mounted": true,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_10",
+    "label": "电视机",
+    "kind": "tv",
+    "material": "plastic",
+    "bbox": [
+     735,
+     515,
+     905,
+     650
+    ],
+    "confidence": 0.9,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "unknown",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_11",
+    "label": "浅色木质五斗柜（上面放着电视和杂物）",
+    "kind": "cabinet",
+    "material": "wood",
+    "bbox": [
+     705,
+     640,
+     965,
+     790
+    ],
+    "confidence": 0.85,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": true,
+     "gap_under": false,
+     "anchored": "unknown",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_12",
+    "label": "电视柜上的纸袋和杂物",
+    "kind": "clutter",
+    "material": "mixed",
+    "bbox": [
+     850,
+     565,
+     965,
+     630
+    ],
+    "confidence": 0.6,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "no",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_13",
+    "label": "铺满白色毛毯和靠垫的大沙发",
+    "kind": "sofa",
+    "material": "fabric",
+    "bbox": [
+     0,
+     800,
+     1250,
+     1707
+    ],
+    "confidence": 0.85,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": true,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "no",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_14",
+    "label": "沙发靠背上的灰猫",
+    "kind": "pet",
+    "material": "unknown",
+    "bbox": [
+     440,
+     745,
+     550,
+     820
+    ],
+    "confidence": 0.8,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "unknown",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_15",
+    "label": "沙发靠背上的橘白猫",
+    "kind": "pet",
+    "material": "unknown",
+    "bbox": [
+     830,
+     785,
+     1050,
+     885
+    ],
+    "confidence": 0.85,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "unknown",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_16",
+    "label": "沙发上睡着的灰白长毛猫",
+    "kind": "pet",
+    "material": "unknown",
+    "bbox": [
+     340,
+     895,
+     520,
+     1000
+    ],
+    "confidence": 0.85,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "unknown",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_17",
+    "label": "毛毯上晒太阳的橘白猫",
+    "kind": "pet",
+    "material": "unknown",
+    "bbox": [
+     195,
+     1100,
+     440,
+     1310
+    ],
+    "confidence": 0.75,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "unknown",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_18",
+    "label": "灰色椅子上的猫",
+    "kind": "pet",
+    "material": "unknown",
+    "bbox": [
+     975,
+     715,
+     1065,
+     770
+    ],
+    "confidence": 0.75,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "unknown",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_19",
+    "label": "两把灰色软包餐椅",
+    "kind": "chair",
+    "material": "fabric",
+    "bbox": [
+     920,
+     690,
+     1210,
+     870
+    ],
+    "confidence": 0.8,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": true,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": true,
+     "anchored": "no",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_20",
+    "label": "石面圆餐桌（上面放着杂物）",
+    "kind": "table",
+    "material": "stone",
+    "bbox": [
+     1065,
+     690,
+     1280,
+     950
+    ],
+    "confidence": 0.8,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": true,
+     "gap_under": true,
+     "anchored": "no",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_21",
+    "label": "金属框深色圆形边桌（上面放着纸巾盒和小物件）",
+    "kind": "table",
+    "material": "metal",
+    "bbox": [
+     1048,
+     1190,
+     1280,
+     1700
+    ],
+    "confidence": 0.8,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": true,
+     "anchored": "no",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_22",
+    "label": "柜子旁的白色行李箱或小型设备",
+    "kind": "other",
+    "material": "plastic",
+    "bbox": [
+     780,
+     750,
+     880,
+     830
+    ],
+    "confidence": 0.4,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "no",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_23",
+    "label": "地上的露营灯",
+    "kind": "other",
+    "material": "mixed",
+    "bbox": [
+     1095,
+     1415,
+     1160,
+     1560
+    ],
+    "confidence": 0.45,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "no",
+     "leads_outside": "unknown"
+    }
+   }
+  ]
+ }
+}

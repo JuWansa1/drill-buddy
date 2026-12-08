@@ -1,0 +1,20 @@
+{
+ "title": {
+  "zh": "教室 · 地震",
+  "en": "Classroom · earthquake"
+ },
+ "scenario": "earthquake",
+ "profile": {
+  "space_name": "教室",
+  "area": "UC Berkeley",
+  "pets": [],
+  "mobility": "normal",
+  "car": false
+ },
+ "model": "claude-sonnet-5-5",
+ "generated": "2026-12-08 07:30",
+ "seconds": 57,
+ "verified": true,
+ "verified_by": "Sarah Li",
+ "verified_at": "2026-12-08"
+}

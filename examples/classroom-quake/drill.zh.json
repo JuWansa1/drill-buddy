@@ -1,0 +1,178 @@
+{
+ "source": "ai",
+ "drill": {
+  "title": "教室地震演练：三次抉择",
+  "prologue": "这是一堂普通的课，你坐在教室里。几秒钟后，地板会突然晃动。",
+  "acts": [
+   {
+    "id": 1,
+    "narration": "教室突然剧烈摇晃，头顶的悬挂长条灯开始来回晃动，你正坐在扶手小桌板椅上。你只有几秒钟来决定怎么做。",
+    "ref_object_ids": [
+     "obj1",
+     "obj2",
+     "obj10"
+    ],
+    "timer": 10,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "原地趴到座位前或两排座位之间，尽量躲在小桌板下，双臂护住头颈",
+      "correct": true,
+      "rule_id": "EQ1",
+      "feedback": "教室里应趴在座位前或两排之间，用双臂护住头颈，这是最稳妥的保护动作。",
+      "consequence": ""
+     },
+     {
+      "id": "B",
+      "text": "猛地站起来，随人群往教室门口冲",
+      "correct": false,
+      "rule_id": "EQ3",
+      "feedback": "摇晃时往外跑容易摔倒、被挤伤或被掉落物砸中，应留在原地。",
+      "consequence": "你刚离开座位就被晃倒，头顶的悬挂长条灯摇晃着，周围的人群也在推挤，你没能保护好头颈。"
+     },
+     {
+      "id": "C",
+      "text": "站在原地，抓起双肩背包顶在头上，抬头盯着灯看",
+      "correct": false,
+      "rule_id": "EQ1",
+      "feedback": "站着不动无法稳住身体，也没有护住头颈，背包挡不住坠落物。",
+      "consequence": "摇晃中你站立不稳，被晃倒，头颈完全暴露在可能掉落的东西下面。"
+     }
+    ],
+    "focus_grid": 8
+   },
+   {
+    "id": 2,
+    "narration": "摇晃还在继续，吊装投影仪的固定处发出吱嘎声。有同学朝你喊，让你躲到投影仪下面的讲台桌旁。",
+    "ref_object_ids": [
+     "obj4",
+     "obj7"
+    ],
+    "timer": 7,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "不动，继续趴在原地，双臂护住头颈",
+      "correct": true,
+      "rule_id": "EQ2",
+      "feedback": "留在原地并远离吊装投影仪等悬挂物，才能避开坠落的危险。",
+      "consequence": ""
+     },
+     {
+      "id": "B",
+      "text": "爬过去，挤到吊装投影仪正下方的讲台桌旁",
+      "correct": false,
+      "rule_id": "EQ2",
+      "feedback": "吊装投影仪是悬挂物，躲在它正下方，一旦松脱就会直接砸到你。",
+      "consequence": "你刚挤到讲台桌旁，投影仪就在头顶剧烈晃动，随时可能脱落，你被迫暴露在最危险的位置。"
+     },
+     {
+      "id": "C",
+      "text": "趁摇晃间隙爬起来，想直接冲出教室",
+      "correct": false,
+      "rule_id": "EQ3",
+      "feedback": "摇晃没停就往外冲，会在移动中失去保护，也容易被掉落物击中。",
+      "consequence": "你在过道上被一阵晃动掀倒，手臂没能护住头颈，只能狼狈地趴在地上。"
+     }
+    ],
+    "focus_grid": 4
+   },
+   {
+    "id": 3,
+    "narration": "摇晃停了，灯还在轻轻晃，地上散落着双肩背包和杂物。教室里看不到明确的出口标识，该撤离了。",
+    "ref_object_ids": [
+     "obj10",
+     "obj5"
+    ],
+    "timer": 5,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "确认摇晃已停，绕开散落的双肩背包，按疏散路线走楼梯离开",
+      "correct": true,
+      "rule_id": "EQ4",
+      "feedback": "摇晃停止后再撤离，不坐电梯，按疏散路线走楼梯最安全。",
+      "consequence": ""
+     },
+     {
+      "id": "B",
+      "text": "直奔电梯，想最快下楼",
+      "correct": false,
+      "rule_id": "EQ4",
+      "feedback": "地震后电梯可能断电或故障，会把人困住，应走楼梯。",
+      "consequence": "电梯停在半途不动，你被困在狭小的空间里，无法继续撤离。"
+     },
+     {
+      "id": "C",
+      "text": "先凑到卷帘后的窗户边，拉开卷帘看看外面情况",
+      "correct": false,
+      "rule_id": "EQ2",
+      "feedback": "余震可能随时来，窗户的玻璃会碎裂，应远离窗户尽快按路线撤离。",
+      "consequence": "一次余震突然袭来，窗玻璃发出爆裂声，你贴在窗边，险些被碎片划伤，还耽误了撤离时间。"
+     }
+    ],
+    "focus_grid": 9
+   }
+  ]
+ },
+ "weak_due": [],
+ "protect": {
+  "level": "L2",
+  "action_key": "between_seats",
+  "rule_id": "EQ1",
+  "target_object_id": null,
+  "avoid": [
+   {
+    "reason": "overhead",
+    "kind": "pendant_light",
+    "object_ids": [
+     "obj2",
+     "obj3"
+    ],
+    "label": "悬挂长条灯",
+    "label_en": "Suspended linear light"
+   },
+   {
+    "reason": "glass",
+    "kind": "window",
+    "object_ids": [
+     "obj6",
+     "obj5"
+    ],
+    "label": "卷帘后的窗户",
+    "label_en": "Window behind roller shade"
+   },
+   {
+    "reason": "overhead",
+    "kind": "projector",
+    "object_ids": [
+     "obj4"
+    ],
+    "label": "吊装投影仪",
+    "label_en": "Ceiling-mounted projector"
+   }
+  ],
+  "rejected_shelters": [],
+  "text": "原地趴到座位前或两排座位之间，尽量躲在小桌板下，双臂护住头颈；摇晃时不要往门口挤。别待在吊灯正下方；远离窗户；别待在吊装投影仪正下方"
+ },
+ "trace": [
+  {
+   "purpose": "director",
+   "model": "claude-sonnet-5-5",
+   "attempt": 1,
+   "ms": 24746,
+   "status": 200,
+   "input_tokens": 2275,
+   "output_tokens": 3003
+  },
+  {
+   "step": "director.validate",
+   "ms": 24746,
+   "ok": true,
+   "errors": []
+  }
+ ]
+}

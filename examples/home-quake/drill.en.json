@@ -1,0 +1,181 @@
+{
+ "source": "ai",
+ "drill": {
+  "title": "Living Room Quake Drill",
+  "prologue": "It is a quiet afternoon in your living room in the Berkeley Hills, with your five cats scattered around the room. Then the floor gives a sudden jolt.",
+  "acts": [
+   {
+    "id": 1,
+    "narration": "The floor starts to roll, the Track lights sway overhead, and the Cat on sofa bolts. The Glass double door and High glass windows rattle in their frames.",
+    "ref_object_ids": [
+     "o1",
+     "o2",
+     "o5",
+     "o13",
+     "o17"
+    ],
+    "timer": 10,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "Dive under the Round marble table and hold on.",
+      "correct": false,
+      "rule_id": "EQ1",
+      "feedback": "The Round marble table sits right next to glass, so it is not a safe place to shelter.",
+      "consequence": "The windows burst while you are under the table, and shards rain down around your hiding spot."
+     },
+     {
+      "id": "B",
+      "text": "Kneel next to an interior wall, bend over, and cover your head and neck with your arms, away from the Glass double door and High glass windows.",
+      "correct": true,
+      "rule_id": "EQ1",
+      "feedback": "Kneeling by an interior wall and covering your head and neck is the right move when there is no sturdy cover away from glass.",
+      "consequence": ""
+     },
+     {
+      "id": "C",
+      "text": "Run for the Glass double door to get outside.",
+      "correct": false,
+      "rule_id": "EQ3",
+      "feedback": "Running while the ground shakes risks falls and flying glass, so stay put until it stops.",
+      "consequence": "You stumble across the shaking floor toward the glass and get knocked off your feet right beside it."
+     }
+    ],
+    "focus_grid": 4
+   },
+   {
+    "id": 2,
+    "narration": "Bottles rattle off the Wall shelf with bottles and the Track lights swing wildly. The Wooden dresser creaks and starts to lean, and the Cat in blanket yowls on the sofa-bed.",
+    "ref_object_ids": [
+     "o5",
+     "o8",
+     "o10",
+     "o19"
+    ],
+    "timer": 7,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "Squeeze in beside the Wooden dresser, since it looks solid.",
+      "correct": false,
+      "rule_id": "EQ2",
+      "feedback": "Tall furniture like the Wooden dresser can topple, so keep away from it.",
+      "consequence": "The dresser tips forward and pins your legs against the floor."
+     },
+     {
+      "id": "B",
+      "text": "Lunge toward the Cat in blanket to pull it to safety.",
+      "correct": false,
+      "rule_id": "EQ6",
+      "feedback": "Chasing a pet during shaking leaves you exposed, so protect yourself first and search once it stops.",
+      "consequence": "Bottles from the Wall shelf with bottles crash down as you stand up, and you take a hit to the shoulder."
+     },
+     {
+      "id": "C",
+      "text": "Stay where you are, kneeling by the interior wall with arms over your head and neck, clear of the Wooden dresser, the Wall shelf with bottles, and the Track lights.",
+      "correct": true,
+      "rule_id": "EQ2",
+      "feedback": "Staying low and clear of tall furniture and hanging objects keeps you out of the fall zones.",
+      "consequence": ""
+     }
+    ],
+    "focus_grid": 2
+   },
+   {
+    "id": 3,
+    "narration": "The shaking stops, and dust hangs in the air. The only visible way out is the Glass double door, with the Right glass window cracked beside it.",
+    "ref_object_ids": [
+     "o1",
+     "o3"
+    ],
+    "timer": 5,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "Bolt out through the Glass double door the moment the shaking seems to ease.",
+      "correct": false,
+      "rule_id": "EQ4",
+      "feedback": "Leaving before the shaking has fully stopped is risky, because a late jolt can throw you into glass.",
+      "consequence": "A sharp aftershock hits as you reach the door and you grab the glass frame to stay upright."
+     },
+     {
+      "id": "B",
+      "text": "Wait until the shaking has fully stopped, then follow your exit route out through the Glass double door, taking stairs rather than an elevator and watching for broken glass.",
+      "correct": true,
+      "rule_id": "EQ4",
+      "feedback": "Evacuating only once the shaking has stopped, along the exit route and by stairs, is the safe way out.",
+      "consequence": ""
+     },
+     {
+      "id": "C",
+      "text": "Step outside and stand tight against the exterior wall by the Right glass window to feel safer.",
+      "correct": false,
+      "rule_id": "EQ5",
+      "feedback": "Exterior walls and glass can shed debris after a quake, so move away from them once outside.",
+      "consequence": "Cracked glass and loose trim shake free above you as an aftershock rolls through."
+     }
+    ],
+    "focus_grid": 4
+   }
+  ]
+ },
+ "weak_due": [],
+ "protect": {
+  "level": "L4",
+  "action_key": "interior_wall",
+  "rule_id": "EQ1",
+  "target_object_id": null,
+  "avoid": [
+   {
+    "reason": "glass",
+    "kind": "door",
+    "object_ids": [
+     "o1"
+    ],
+    "label": "玻璃对开门",
+    "label_en": "Glass double door"
+   },
+   {
+    "reason": "glass",
+    "kind": "window",
+    "object_ids": [
+     "o3",
+     "o2"
+    ],
+    "label": "右侧落地玻璃窗",
+    "label_en": "Right glass window"
+   }
+  ],
+  "rejected_shelters": [
+   {
+    "object_id": "o13",
+    "label": "圆形大理石桌",
+    "label_en": "Round marble table",
+    "reason": "glass",
+    "near_object_id": "o3",
+    "text": "Not the round marble table: it is next to glass"
+   }
+  ],
+  "text": "Kneel next to an interior wall, bend over to protect vital organs and cover your head and neck with your arms. Stay away from the glass double door; stay away from the windows. Not the round marble table: it is next to glass"
+ },
+ "trace": [
+  {
+   "purpose": "director",
+   "model": "claude-sonnet-5-5",
+   "attempt": 1,
+   "ms": 24750,
+   "status": 200,
+   "input_tokens": 2653,
+   "output_tokens": 3220
+  },
+  {
+   "step": "director.validate",
+   "ms": 24750,
+   "ok": true,
+   "errors": []
+  }
+ ]
+}

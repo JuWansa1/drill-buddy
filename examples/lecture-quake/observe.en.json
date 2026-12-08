@@ -1,0 +1,587 @@
+{
+ "version": 2,
+ "source": "ai",
+ "model": "claude-sonnet-5-5",
+ "scenario": "earthquake",
+ "image": {
+  "w": 1707,
+  "h": 1280
+ },
+ "scene": {
+  "space_type": "classroom",
+  "summary": "一间坐满学生的教室，学生坐在扶手小桌板椅上用笔记本电脑，前方有投影幕布和绿色黑板，头顶有长条灯和投影仪。",
+  "summary_en": "A classroom full of students using laptops at tablet-arm chairs, with a projector screen and green chalkboard at the front and linear lights and a projector overhead.",
+  "crowd": "many",
+  "seating": "tablet_arm_chairs",
+  "image_quality": "ok"
+ },
+ "objects": [
+  {
+   "id": "obj1",
+   "label": "扶手小桌板椅",
+   "label_en": "Tablet-arm chairs",
+   "note": "整个教室里有几十把米色扶手小桌板椅，学生坐满，合并为一项",
+   "kind": "tablet_arm_chair",
+   "material": "mixed",
+   "bbox": [
+    0.0,
+    650.0,
+    1707.0,
+    1280.0
+   ],
+   "confidence": 0.95,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": true,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "unknown",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "primary_cell": 8
+  },
+  {
+   "id": "obj2",
+   "label": "长条吊灯",
+   "label_en": "Suspended linear light",
+   "note": "画面上方较大的一排长条形吊挂灯，从左上延伸到右侧",
+   "kind": "pendant_light",
+   "material": "metal",
+   "bbox": [
+    350.0,
+    85.0,
+    1322.0,
+    470.0
+   ],
+   "confidence": 0.9,
+   "attrs": {
+    "overhead": true,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "unknown",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    1,
+    2,
+    3
+   ],
+   "primary_cell": 2
+  },
+  {
+   "id": "obj3",
+   "label": "长条吊灯",
+   "label_en": "Suspended linear light",
+   "note": "左侧较短的一排长条形吊挂灯，位于第一排灯的下方",
+   "kind": "pendant_light",
+   "material": "metal",
+   "bbox": [
+    197.0,
+    398.0,
+    940.0,
+    523.0
+   ],
+   "confidence": 0.9,
+   "attrs": {
+    "overhead": true,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "unknown",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    4,
+    5
+   ],
+   "primary_cell": 4
+  },
+  {
+   "id": "obj4",
+   "label": "吊装投影仪",
+   "label_en": "Ceiling-mounted projector",
+   "note": "用金属吊架悬挂在天花板下，下方带有摄像头",
+   "kind": "projector",
+   "material": "mixed",
+   "bbox": [
+    597.0,
+    255.0,
+    740.0,
+    418.0
+   ],
+   "confidence": 0.93,
+   "attrs": {
+    "overhead": true,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "yes",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    2
+   ],
+   "primary_cell": 2
+  },
+  {
+   "id": "obj5",
+   "label": "投影幕布",
+   "label_en": "Projector screen",
+   "note": "前方墙面上拉下的幕布，正在显示网页内容",
+   "kind": "projector_screen",
+   "material": "fabric",
+   "bbox": [
+    1040.0,
+    448.0,
+    1256.0,
+    676.0
+   ],
+   "confidence": 0.93,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": true,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "yes",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    5,
+    6
+   ],
+   "primary_cell": 6
+  },
+  {
+   "id": "obj6",
+   "label": "绿色黑板",
+   "label_en": "Green chalkboard",
+   "note": "前方墙面上的大块绿色黑板，位于幕布后方和右侧",
+   "kind": "whiteboard",
+   "material": "mixed",
+   "bbox": [
+    866.0,
+    572.0,
+    1707.0,
+    725.0
+   ],
+   "confidence": 0.8,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": true,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "yes",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    5,
+    6
+   ],
+   "primary_cell": 6
+  },
+  {
+   "id": "obj7",
+   "label": "卷帘后的窗户",
+   "label_en": "Window behind roller shade",
+   "note": "左墙上的窗户，被白色卷帘遮住，靠左的一扇",
+   "kind": "window",
+   "material": "glass",
+   "bbox": [
+    153.0,
+    318.0,
+    414.0,
+    698.0
+   ],
+   "confidence": 0.8,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": true,
+    "tall": true,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "yes",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    1,
+    4
+   ],
+   "primary_cell": 4
+  },
+  {
+   "id": "obj8",
+   "label": "卷帘后的窗户",
+   "label_en": "Window behind roller shade",
+   "note": "左墙上的窗户，被白色卷帘遮住，靠中间的一扇",
+   "kind": "window",
+   "material": "glass",
+   "bbox": [
+    604.0,
+    408.0,
+    749.0,
+    690.0
+   ],
+   "confidence": 0.8,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": true,
+    "tall": true,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "yes",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    5
+   ],
+   "primary_cell": 5
+  },
+  {
+   "id": "obj10",
+   "label": "背包杂物",
+   "label_en": "Bags and loose items",
+   "note": "地面和座椅旁散放的背包、纸箱和饮料杯等物品，主要在右侧和前景",
+   "kind": "clutter",
+   "material": "mixed",
+   "bbox": [
+    1140.0,
+    730.0,
+    1370.0,
+    800.0
+   ],
+   "confidence": 0.5,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "no",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    6
+   ],
+   "primary_cell": 6
+  }
+ ],
+ "hazards": [
+  {
+   "object_id": "obj2",
+   "label": "长条吊灯",
+   "label_en": "Suspended linear light",
+   "kind": "pendant_light",
+   "risk": "high",
+   "rule_ids": [
+    "EQ2"
+   ],
+   "reasons": [
+    "overhead"
+   ],
+   "cells": [
+    1,
+    2,
+    3
+   ],
+   "area": 0.17127086994727592,
+   "confidence": 0.9
+  },
+  {
+   "object_id": "obj7",
+   "label": "卷帘后的窗户",
+   "label_en": "Window behind roller shade",
+   "kind": "window",
+   "risk": "high",
+   "rule_ids": [
+    "EQ2"
+   ],
+   "reasons": [
+    "glass"
+   ],
+   "cells": [
+    1,
+    4
+   ],
+   "area": 0.04539213532513181,
+   "confidence": 0.8
+  },
+  {
+   "object_id": "obj3",
+   "label": "长条吊灯",
+   "label_en": "Suspended linear light",
+   "kind": "pendant_light",
+   "risk": "high",
+   "rule_ids": [
+    "EQ2"
+   ],
+   "reasons": [
+    "overhead"
+   ],
+   "cells": [
+    4,
+    5
+   ],
+   "area": 0.042506498974809605,
+   "confidence": 0.9
+  },
+  {
+   "object_id": "obj8",
+   "label": "卷帘后的窗户",
+   "label_en": "Window behind roller shade",
+   "kind": "window",
+   "risk": "high",
+   "rule_ids": [
+    "EQ2"
+   ],
+   "reasons": [
+    "glass"
+   ],
+   "cells": [
+    5
+   ],
+   "area": 0.018714301405975395,
+   "confidence": 0.8
+  },
+  {
+   "object_id": "obj4",
+   "label": "吊装投影仪",
+   "label_en": "Ceiling-mounted projector",
+   "kind": "projector",
+   "risk": "high",
+   "rule_ids": [
+    "EQ2"
+   ],
+   "reasons": [
+    "overhead"
+   ],
+   "cells": [
+    2
+   ],
+   "area": 0.010667929847685999,
+   "confidence": 0.93
+  },
+  {
+   "object_id": "obj10",
+   "label": "背包杂物",
+   "label_en": "Bags and loose items",
+   "kind": "clutter",
+   "risk": "low",
+   "rule_ids": [],
+   "reasons": [
+    "trip"
+   ],
+   "cells": [
+    6
+   ],
+   "area": 0.007368555946104276,
+   "confidence": 0.5
+  }
+ ],
+ "exits": [],
+ "protect": {
+  "level": "L2",
+  "action_key": "between_seats",
+  "rule_id": "EQ1",
+  "target_object_id": null,
+  "avoid": [
+   {
+    "reason": "overhead",
+    "kind": "pendant_light",
+    "object_ids": [
+     "obj2",
+     "obj3"
+    ],
+    "label": "长条吊灯",
+    "label_en": "Suspended linear light"
+   },
+   {
+    "reason": "glass",
+    "kind": "window",
+    "object_ids": [
+     "obj7",
+     "obj8"
+    ],
+    "label": "卷帘后的窗户",
+    "label_en": "Window behind roller shade"
+   },
+   {
+    "reason": "overhead",
+    "kind": "projector",
+    "object_ids": [
+     "obj4"
+    ],
+    "label": "吊装投影仪",
+    "label_en": "Ceiling-mounted projector"
+   }
+  ],
+  "rejected_shelters": [],
+  "text": "Drop in front of your seat or between rows, get under the writing tablet as best you can and cover your head and neck; do not push toward the door while it shakes. Don't stay right under the hanging lights; stay away from the windows; don't stay right under the ceiling-mounted projector"
+ },
+ "pets": {
+  "expected": 0,
+  "seen": [],
+  "hide_spots": []
+ },
+ "needs_confirmation": [],
+ "warnings": [
+  "NO_EXIT_VISIBLE"
+ ],
+ "profile": {
+  "space_name": "教室",
+  "area": "UC Berkeley",
+  "pets": [],
+  "mobility": "normal",
+  "car": false
+ },
+ "trace": [
+  {
+   "purpose": "observe.perception",
+   "model": "claude-sonnet-5-5",
+   "attempt": 1,
+   "ms": 13780,
+   "status": 200,
+   "input_tokens": 5226,
+   "output_tokens": 2185
+  },
+  {
+   "step": "observe.validate",
+   "ms": 13786,
+   "ok": true,
+   "objects": 9,
+   "dropped": [
+    "BOX_TOO_SMALL"
+   ],
+   "errors": []
+  },
+  {
+   "step": "observe.rules",
+   "ms": 0,
+   "hazards": 6,
+   "exits": 0,
+   "protect": "between_seats",
+   "pets_seen": 0
+  }
+ ],
+ "ms": 13789,
+ "legacy": {
+  "space_type": "classroom",
+  "summary": "一间坐满学生的教室，学生坐在扶手小桌板椅上用笔记本电脑，前方有投影幕布和绿色黑板，头顶有长条灯和投影仪。",
+  "hazards": [
+   {
+    "name": "Suspended linear light",
+    "grid": 2,
+    "cells": [
+     1,
+     2,
+     3
+    ],
+    "risk": "high",
+    "reason": "overhead item may fall",
+    "object_id": "obj2"
+   },
+   {
+    "name": "Window behind roller shade",
+    "grid": 4,
+    "cells": [
+     1,
+     4
+    ],
+    "risk": "high",
+    "reason": "glass may shatter",
+    "object_id": "obj7"
+   },
+   {
+    "name": "Suspended linear light",
+    "grid": 4,
+    "cells": [
+     4,
+     5
+    ],
+    "risk": "high",
+    "reason": "overhead item may fall",
+    "object_id": "obj3"
+   },
+   {
+    "name": "Window behind roller shade",
+    "grid": 5,
+    "cells": [
+     5
+    ],
+    "risk": "high",
+    "reason": "glass may shatter",
+    "object_id": "obj8"
+   },
+   {
+    "name": "Ceiling-mounted projector",
+    "grid": 2,
+    "cells": [
+     2
+    ],
+    "risk": "high",
+    "reason": "overhead item may fall",
+    "object_id": "obj4"
+   },
+   {
+    "name": "Bags and loose items",
+    "grid": 6,
+    "cells": [
+     6
+    ],
+    "risk": "low",
+    "reason": "trip hazard",
+    "object_id": "obj10"
+   }
+  ],
+  "safe_spots": [
+   {
+    "name": "Drop in front of your seat or between rows, get under the writing tablet as best you can and cover your head and neck; do not push toward the door while it shakes. Don't stay right under the hanging lights; stay away from the windows; don't stay right under the ceiling-mounted projector",
+    "grid": 5,
+    "why": "Drop in front of your seat or between rows, get under the writing tablet as best you can and cover your head and neck; do not push toward the door while it shakes. Don't stay right under the hanging lights; stay away from the windows; don't stay right under the ceiling-mounted projector"
+   }
+  ],
+  "exits": [],
+  "pet_hide_spots": []
+ }
+}

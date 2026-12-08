@@ -1,0 +1,25 @@
+{
+ "title": {
+  "zh": "山上的家 · 地震",
+  "en": "Hillside home · earthquake"
+ },
+ "scenario": "earthquake",
+ "profile": {
+  "space_name": "客厅",
+  "area": "Berkeley Hills",
+  "pets": [
+   {
+    "species": "cat",
+    "count": 5
+   }
+  ],
+  "mobility": "normal",
+  "car": true
+ },
+ "model": "claude-sonnet-5-5",
+ "generated": "2026-12-08 07:33",
+ "seconds": 69,
+ "verified": true,
+ "verified_by": "Sarah Li",
+ "verified_at": "2026-12-08"
+}

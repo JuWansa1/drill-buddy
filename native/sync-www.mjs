@@ -9,7 +9,7 @@ let s = readFileSync('../app.html', 'utf8');
 s = s.replace('<script src="https://cdn.tailwindcss.com"></script>', '<script src="vendor/tailwind.js"></script>');
 s = s.replace('</body>', '<script src="native.js"></script>\n</body>');
 writeFileSync('www/index.html', s);
-for (const f of ['app.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'manifest.webmanifest']) {
+for (const f of ['app.js', 'observer.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'manifest.webmanifest']) {
   copyFileSync('../' + f, 'www/' + f);
 }
 console.log('www synced: offline tailwind + native bridge');

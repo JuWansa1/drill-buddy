@@ -1,0 +1,242 @@
+{
+ "source": "claude-sonnet-5-5 perception, 2026-12-08 probe",
+ "photo": "test_photos/classroom1.jpg",
+ "size": [
+  1707,
+  1280
+ ],
+ "raw": {
+  "space_type": "classroom",
+  "summary": "一间教室，多名学生坐在扶手小桌板椅上听课，右侧有人站着讲话。天花板为吸音板吊顶，悬挂着长条形灯具和吊装投影仪。右侧墙上有两处被白色卷帘遮住的窗户。",
+  "crowd": "many",
+  "seating": "tablet_arm_chairs",
+  "image_quality": "ok",
+  "objects": [
+   {
+    "id": "obj1",
+    "label": "多排扶手小桌板椅",
+    "kind": "tablet_arm_chair",
+    "material": "mixed",
+    "bbox": [
+     0,
+     890,
+     1300,
+     1280
+    ],
+    "confidence": 0.95,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": true,
+     "sturdy": false,
+     "gap_under": true,
+     "anchored": "no",
+     "leads_outside": "no"
+    }
+   },
+   {
+    "id": "obj2",
+    "label": "悬挂式长条形灯具",
+    "kind": "pendant_light",
+    "material": "metal",
+    "bbox": [
+     0,
+     160,
+     1620,
+     700
+    ],
+    "confidence": 0.93,
+    "attrs": {
+     "overhead": true,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "unknown",
+     "leads_outside": "no"
+    }
+   },
+   {
+    "id": "obj3",
+    "label": "吊装投影仪",
+    "kind": "projector",
+    "material": "plastic",
+    "bbox": [
+     485,
+     505,
+     632,
+     580
+    ],
+    "confidence": 0.95,
+    "attrs": {
+     "overhead": true,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "no"
+    }
+   },
+   {
+    "id": "obj4",
+    "label": "被白色卷帘遮住的窗户（左）",
+    "kind": "window",
+    "material": "fabric",
+    "bbox": [
+     715,
+     575,
+     900,
+     910
+    ],
+    "confidence": 0.8,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": true,
+     "tall": true,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj5",
+    "label": "被白色卷帘遮住的窗户（右，较大）",
+    "kind": "window",
+    "material": "fabric",
+    "bbox": [
+     1125,
+     510,
+     1435,
+     965
+    ],
+    "confidence": 0.8,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": true,
+     "tall": true,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj6",
+    "label": "吊顶上的穹顶监控摄像头",
+    "kind": "other",
+    "material": "plastic",
+    "bbox": [
+     490,
+     590,
+     540,
+     637
+    ],
+    "confidence": 0.7,
+    "attrs": {
+     "overhead": true,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "no"
+    }
+   },
+   {
+    "id": "obj7",
+    "label": "带轮子的讲台桌（上有笔记本电脑）",
+    "kind": "desk",
+    "material": "mixed",
+    "bbox": [
+     1365,
+     965,
+     1560,
+     1255
+    ],
+    "confidence": 0.75,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": true,
+     "anchored": "no",
+     "leads_outside": "no"
+    }
+   },
+   {
+    "id": "obj8",
+    "label": "学生的背包",
+    "kind": "clutter",
+    "material": "fabric",
+    "bbox": [
+     1265,
+     1045,
+     1330,
+     1127
+    ],
+    "confidence": 0.6,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "no",
+     "leads_outside": "no"
+    }
+   },
+   {
+    "id": "obj9",
+    "label": "天花板上的烟雾探测器或圆形装置",
+    "kind": "other",
+    "material": "plastic",
+    "bbox": [
+     860,
+     95,
+     895,
+     120
+    ],
+    "confidence": 0.5,
+    "attrs": {
+     "overhead": true,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "no"
+    }
+   }
+  ]
+ }
+}

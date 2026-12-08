@@ -1,0 +1,1099 @@
+{
+ "version": 2,
+ "source": "ai",
+ "model": "claude-sonnet-5-5",
+ "scenario": "earthquake",
+ "image": {
+  "w": 1280,
+  "h": 1707
+ },
+ "scene": {
+  "space_type": "living_room",
+  "summary": "带斜木顶和大面积玻璃窗的A字形房间，中间是铺满白色毛毯的大沙发床，旁边有衣架、电视柜、圆桌，几只猫在休息。",
+  "summary_en": "An A-frame room with a sloped wooden ceiling and large glass windows, a big sofa-bed covered in white blankets, a clothes rack, TV cabinet, round table, and several cats resting.",
+  "crowd": "none",
+  "seating": "sofa_or_bed",
+  "image_quality": "ok"
+ },
+ "objects": [
+  {
+   "id": "o1",
+   "label": "玻璃对开门",
+   "label_en": "Glass double door",
+   "note": "左侧木框玻璃对开门，通向外面木平台，门上方有卷帘",
+   "kind": "door",
+   "material": "glass",
+   "bbox": [
+    160.0,
+    300.0,
+    490.0,
+    880.0
+   ],
+   "confidence": 0.85,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": true,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "yes",
+    "leads_outside": "yes"
+   },
+   "cells": [
+    1,
+    4
+   ],
+   "primary_cell": 4
+  },
+  {
+   "id": "o2",
+   "label": "高处玻璃窗",
+   "label_en": "High glass windows",
+   "note": "左上方斜顶下的大块玻璃窗，黑色框架",
+   "kind": "window",
+   "material": "glass",
+   "bbox": [
+    0.0,
+    40.0,
+    520.0,
+    270.0
+   ],
+   "confidence": 0.85,
+   "attrs": {
+    "overhead": true,
+    "wall_mounted": true,
+    "tall": true,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "yes",
+    "leads_outside": "no"
+   },
+   "cells": [
+    1
+   ],
+   "primary_cell": 1
+  },
+  {
+   "id": "o3",
+   "label": "右侧落地玻璃窗",
+   "label_en": "Right glass window",
+   "note": "右侧大面积玻璃窗，上方有卷帘，外面是树木",
+   "kind": "window",
+   "material": "glass",
+   "bbox": [
+    960.0,
+    290.0,
+    1280.0,
+    850.0
+   ],
+   "confidence": 0.8,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": true,
+    "tall": true,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "yes",
+    "leads_outside": "no"
+   },
+   "cells": [
+    3,
+    6
+   ],
+   "primary_cell": 6
+  },
+  {
+   "id": "o4",
+   "label": "白色卷帘",
+   "label_en": "White roller blinds",
+   "note": "左侧门上方两处卷起的卷帘，右窗上方一处",
+   "kind": "blinds",
+   "material": "fabric",
+   "bbox": [
+    0.0,
+    295.0,
+    470.0,
+    370.0
+   ],
+   "confidence": 0.7,
+   "attrs": {
+    "overhead": true,
+    "wall_mounted": true,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": true,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "yes",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    1
+   ],
+   "primary_cell": 1
+  },
+  {
+   "id": "o5",
+   "label": "轨道射灯",
+   "label_en": "Track lights",
+   "note": "斜梁下一排黑色轨道射灯，约四五个",
+   "kind": "track_light",
+   "material": "metal",
+   "bbox": [
+    570.0,
+    60.0,
+    850.0,
+    190.0
+   ],
+   "confidence": 0.85,
+   "attrs": {
+    "overhead": true,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": true,
+    "gap_under": false,
+    "anchored": "yes",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    2
+   ],
+   "primary_cell": 2
+  },
+  {
+   "id": "o6",
+   "label": "黑色木质房梁",
+   "label_en": "Dark timber beams",
+   "note": "A字形屋顶的黑色粗木梁，上方是木板斜顶",
+   "kind": "other",
+   "material": "wood",
+   "bbox": [
+    0.0,
+    0.0,
+    1280.0,
+    300.0
+   ],
+   "confidence": 0.6,
+   "attrs": {
+    "overhead": true,
+    "wall_mounted": false,
+    "tall": true,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": true,
+    "gap_under": false,
+    "anchored": "yes",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    1,
+    2,
+    3
+   ],
+   "primary_cell": 2
+  },
+  {
+   "id": "o7",
+   "label": "挂衣架",
+   "label_en": "Clothes rack",
+   "note": "墙边挂满衣服的开放式衣架",
+   "kind": "clothes_rack",
+   "material": "unknown",
+   "bbox": [
+    495.0,
+    375.0,
+    705.0,
+    760.0
+   ],
+   "confidence": 0.85,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": true,
+    "tall": true,
+    "heat_or_flame": false,
+    "flammable_soft": true,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "yes",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    2,
+    5
+   ],
+   "primary_cell": 2
+  },
+  {
+   "id": "o8",
+   "label": "木质五斗柜",
+   "label_en": "Wooden dresser",
+   "note": "电视下方的浅色木抽屉柜",
+   "kind": "cabinet",
+   "material": "wood",
+   "bbox": [
+    705.0,
+    640.0,
+    965.0,
+    790.0
+   ],
+   "confidence": 0.85,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": true,
+    "gap_under": false,
+    "anchored": "unknown",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    5,
+    6
+   ],
+   "primary_cell": 5
+  },
+  {
+   "id": "o9",
+   "label": "电视机",
+   "label_en": "TV",
+   "note": "放在抽屉柜上，屏幕亮着",
+   "kind": "tv",
+   "material": "plastic",
+   "bbox": [
+    735.0,
+    515.0,
+    905.0,
+    645.0
+   ],
+   "confidence": 0.85,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "no",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    2,
+    5
+   ],
+   "primary_cell": 5
+  },
+  {
+   "id": "o10",
+   "label": "墙上置物架",
+   "label_en": "Wall shelf with bottles",
+   "note": "斜顶下的木搁板，摆满清洁剂瓶罐等杂物",
+   "kind": "clutter",
+   "material": "wood",
+   "bbox": [
+    700.0,
+    395.0,
+    935.0,
+    485.0
+   ],
+   "confidence": 0.7,
+   "attrs": {
+    "overhead": true,
+    "wall_mounted": true,
+    "tall": true,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "yes",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    2,
+    3
+   ],
+   "primary_cell": 2
+  },
+  {
+   "id": "o11",
+   "label": "白色毛毯沙发床",
+   "label_en": "Sofa-bed with blankets",
+   "note": "画面中央占据大片面积的大沙发床，铺满白色毛毯和靠垫",
+   "kind": "sofa",
+   "material": "fabric",
+   "bbox": [
+    0.0,
+    780.0,
+    1250.0,
+    1707.0
+   ],
+   "confidence": 0.8,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": true,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "no",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "primary_cell": 8
+  },
+  {
+   "id": "o12",
+   "label": "灰色软椅",
+   "label_en": "Gray upholstered chairs",
+   "note": "右侧圆桌旁两把灰色软包椅，其中一把上有猫",
+   "kind": "chair",
+   "material": "fabric",
+   "bbox": [
+    920.0,
+    685.0,
+    1210.0,
+    900.0
+   ],
+   "confidence": 0.8,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": true,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "no",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    6
+   ],
+   "primary_cell": 6
+  },
+  {
+   "id": "o13",
+   "label": "圆形大理石桌",
+   "label_en": "Round marble table",
+   "note": "右侧圆桌，桌面堆放杂物",
+   "kind": "table",
+   "material": "stone",
+   "bbox": [
+    1065.0,
+    690.0,
+    1280.0,
+    960.0
+   ],
+   "confidence": 0.75,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": true,
+    "gap_under": true,
+    "anchored": "no",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    6
+   ],
+   "primary_cell": 6
+  },
+  {
+   "id": "o14",
+   "label": "黑色圆边桌",
+   "label_en": "Dark round side table",
+   "note": "右下角金属腿圆形边桌，桌上有纸巾盒和小物件",
+   "kind": "table",
+   "material": "metal",
+   "bbox": [
+    1045.0,
+    1190.0,
+    1280.0,
+    1680.0
+   ],
+   "confidence": 0.8,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": true,
+    "anchored": "no",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    9
+   ],
+   "primary_cell": 9
+  },
+  {
+   "id": "o15",
+   "label": "白色取暖器",
+   "label_en": "Portable heater",
+   "note": "沙发后方地面上的白色小型设备，疑似取暖器或空气净化器",
+   "kind": "heater",
+   "material": "plastic",
+   "bbox": [
+    780.0,
+    752.0,
+    880.0,
+    830.0
+   ],
+   "confidence": 0.45,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": true,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "no",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    5,
+    6
+   ],
+   "primary_cell": 5
+  },
+  {
+   "id": "o16",
+   "label": "桌面杂物",
+   "label_en": "Clutter on tables",
+   "note": "右侧圆桌和边桌上的瓶罐、纸袋、杂物",
+   "kind": "clutter",
+   "material": "mixed",
+   "bbox": [
+    1140.0,
+    600.0,
+    1280.0,
+    1290.0
+   ],
+   "confidence": 0.6,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "no",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    6
+   ],
+   "primary_cell": 6
+  },
+  {
+   "id": "o17",
+   "label": "睡在沙发上的猫",
+   "label_en": "Cat on sofa",
+   "note": "沙发左侧灰白色长毛猫",
+   "kind": "pet",
+   "material": "unknown",
+   "bbox": [
+    335.0,
+    895.0,
+    520.0,
+    1010.0
+   ],
+   "confidence": 0.85,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "unknown",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    4,
+    5
+   ],
+   "primary_cell": 5
+  },
+  {
+   "id": "o18",
+   "label": "橘白猫",
+   "label_en": "Orange and white cat",
+   "note": "沙发靠背上趴着的橘白色猫",
+   "kind": "pet",
+   "material": "unknown",
+   "bbox": [
+    830.0,
+    785.0,
+    1050.0,
+    885.0
+   ],
+   "confidence": 0.85,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "unknown",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    6
+   ],
+   "primary_cell": 6
+  },
+  {
+   "id": "o19",
+   "label": "毯子里的猫",
+   "label_en": "Cat in blanket",
+   "note": "前景毛毯上阳光下睡着的橘白色猫",
+   "kind": "pet",
+   "material": "unknown",
+   "bbox": [
+    195.0,
+    1090.0,
+    470.0,
+    1315.0
+   ],
+   "confidence": 0.7,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "unknown",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    7
+   ],
+   "primary_cell": 7
+  },
+  {
+   "id": "o20",
+   "label": "灰色猫",
+   "label_en": "Gray cat",
+   "note": "沙发靠背左端趴着的深灰色猫，旁边有收纳包",
+   "kind": "pet",
+   "material": "unknown",
+   "bbox": [
+    440.0,
+    742.0,
+    550.0,
+    820.0
+   ],
+   "confidence": 0.7,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "unknown",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    5
+   ],
+   "primary_cell": 5
+  },
+  {
+   "id": "o21",
+   "label": "椅子上的猫",
+   "label_en": "Cat on chair",
+   "note": "右侧灰色椅子上的白橘色猫",
+   "kind": "pet",
+   "material": "unknown",
+   "bbox": [
+    975.0,
+    718.0,
+    1065.0,
+    772.0
+   ],
+   "confidence": 0.75,
+   "attrs": {
+    "overhead": false,
+    "wall_mounted": false,
+    "tall": false,
+    "heat_or_flame": false,
+    "flammable_soft": false,
+    "blocks_path": false,
+    "sturdy": false,
+    "gap_under": false,
+    "anchored": "unknown",
+    "leads_outside": "unknown"
+   },
+   "cells": [
+    6
+   ],
+   "primary_cell": 6
+  }
+ ],
+ "hazards": [
+  {
+   "object_id": "o1",
+   "label": "玻璃对开门",
+   "label_en": "Glass double door",
+   "kind": "door",
+   "risk": "high",
+   "rule_ids": [
+    "EQ2"
+   ],
+   "reasons": [
+    "glass"
+   ],
+   "cells": [
+    1,
+    4
+   ],
+   "area": 0.08759885764499122,
+   "confidence": 0.85
+  },
+  {
+   "object_id": "o3",
+   "label": "右侧落地玻璃窗",
+   "label_en": "Right glass window",
+   "kind": "window",
+   "risk": "high",
+   "rule_ids": [
+    "EQ2"
+   ],
+   "reasons": [
+    "glass"
+   ],
+   "cells": [
+    3,
+    6
+   ],
+   "area": 0.08201523140011717,
+   "confidence": 0.8
+  },
+  {
+   "object_id": "o2",
+   "label": "高处玻璃窗",
+   "label_en": "High glass windows",
+   "kind": "window",
+   "risk": "high",
+   "rule_ids": [
+    "EQ2"
+   ],
+   "reasons": [
+    "glass"
+   ],
+   "cells": [
+    1
+   ],
+   "area": 0.05473784417106034,
+   "confidence": 0.85
+  },
+  {
+   "object_id": "o8",
+   "label": "木质五斗柜",
+   "label_en": "Wooden dresser",
+   "kind": "cabinet",
+   "risk": "mid",
+   "rule_ids": [
+    "EQ2"
+   ],
+   "reasons": [
+    "topple"
+   ],
+   "cells": [
+    5,
+    6
+   ],
+   "area": 0.017849297012302284,
+   "confidence": 0.85
+  },
+  {
+   "object_id": "o5",
+   "label": "轨道射灯",
+   "label_en": "Track lights",
+   "kind": "track_light",
+   "risk": "mid",
+   "rule_ids": [
+    "EQ2"
+   ],
+   "reasons": [
+    "overhead"
+   ],
+   "cells": [
+    2
+   ],
+   "area": 0.0166593438781488,
+   "confidence": 0.85
+  },
+  {
+   "object_id": "o10",
+   "label": "墙上置物架",
+   "label_en": "Wall shelf with bottles",
+   "kind": "clutter",
+   "risk": "mid",
+   "rule_ids": [
+    "EQ2"
+   ],
+   "reasons": [
+    "overhead"
+   ],
+   "cells": [
+    2,
+    3
+   ],
+   "area": 0.00967981107205624,
+   "confidence": 0.7
+  },
+  {
+   "object_id": "o15",
+   "label": "白色取暖器",
+   "label_en": "Portable heater",
+   "kind": "heater",
+   "risk": "mid",
+   "rule_ids": [],
+   "reasons": [
+    "fire_source"
+   ],
+   "cells": [
+    5,
+    6
+   ],
+   "area": 0.0035698594024604568,
+   "confidence": 0.45
+  },
+  {
+   "object_id": "o16",
+   "label": "桌面杂物",
+   "label_en": "Clutter on tables",
+   "kind": "clutter",
+   "risk": "low",
+   "rule_ids": [],
+   "reasons": [
+    "trip"
+   ],
+   "cells": [
+    6
+   ],
+   "area": 0.044211335676625656,
+   "confidence": 0.6
+  }
+ ],
+ "exits": [
+  {
+   "object_id": "o1",
+   "label": "玻璃对开门",
+   "kind": "door",
+   "cells": [
+    1,
+    4
+   ],
+   "confidence": 0.85,
+   "confirmed": true
+  }
+ ],
+ "protect": {
+  "level": "L4",
+  "action_key": "interior_wall",
+  "rule_id": "EQ1",
+  "target_object_id": null,
+  "avoid": [
+   {
+    "reason": "glass",
+    "kind": "door",
+    "object_ids": [
+     "o1"
+    ],
+    "label": "玻璃对开门",
+    "label_en": "Glass double door"
+   },
+   {
+    "reason": "glass",
+    "kind": "window",
+    "object_ids": [
+     "o3",
+     "o2"
+    ],
+    "label": "右侧落地玻璃窗",
+    "label_en": "Right glass window"
+   }
+  ],
+  "rejected_shelters": [
+   {
+    "object_id": "o13",
+    "label": "圆形大理石桌",
+    "label_en": "Round marble table",
+    "reason": "glass",
+    "near_object_id": "o3",
+    "text": "Not the round marble table: it is next to glass"
+   }
+  ],
+  "text": "Kneel next to an interior wall, bend over to protect vital organs and cover your head and neck with your arms. Stay away from the glass double door; stay away from the windows. Not the round marble table: it is next to glass"
+ },
+ "pets": {
+  "expected": 5,
+  "seen": [
+   {
+    "object_id": "o17",
+    "label": "睡在沙发上的猫",
+    "cells": [
+     4,
+     5
+    ]
+   },
+   {
+    "object_id": "o18",
+    "label": "橘白猫",
+    "cells": [
+     6
+    ]
+   },
+   {
+    "object_id": "o19",
+    "label": "毯子里的猫",
+    "cells": [
+     7
+    ]
+   },
+   {
+    "object_id": "o20",
+    "label": "灰色猫",
+    "cells": [
+     5
+    ]
+   },
+   {
+    "object_id": "o21",
+    "label": "椅子上的猫",
+    "cells": [
+     6
+    ]
+   }
+  ],
+  "hide_spots": [
+   {
+    "object_id": "o11",
+    "label": "白色毛毯沙发床",
+    "cells": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ "needs_confirmation": [
+  "o15"
+ ],
+ "warnings": [],
+ "profile": {
+  "space_name": "客厅",
+  "area": "Berkeley Hills",
+  "pets": [
+   {
+    "species": "cat",
+    "count": 5
+   }
+  ],
+  "mobility": "normal",
+  "car": true
+ },
+ "trace": [
+  {
+   "purpose": "observe.perception",
+   "model": "claude-sonnet-5-5",
+   "attempt": 1,
+   "ms": 25057,
+   "status": 200,
+   "input_tokens": 5226,
+   "output_tokens": 4216
+  },
+  {
+   "step": "observe.validate",
+   "ms": 25061,
+   "ok": true,
+   "objects": 21,
+   "dropped": [],
+   "errors": []
+  },
+  {
+   "step": "observe.rules",
+   "ms": 1,
+   "hazards": 8,
+   "exits": 1,
+   "protect": "under_table",
+   "pets_seen": 5
+  }
+ ],
+ "ms": 25064,
+ "legacy": {
+  "space_type": "living_room",
+  "summary": "带斜木顶和大面积玻璃窗的A字形房间，中间是铺满白色毛毯的大沙发床，旁边有衣架、电视柜、圆桌，几只猫在休息。",
+  "hazards": [
+   {
+    "name": "Glass double door",
+    "grid": 4,
+    "cells": [
+     1,
+     4
+    ],
+    "risk": "high",
+    "reason": "glass may shatter",
+    "object_id": "o1"
+   },
+   {
+    "name": "Right glass window",
+    "grid": 6,
+    "cells": [
+     3,
+     6
+    ],
+    "risk": "high",
+    "reason": "glass may shatter",
+    "object_id": "o3"
+   },
+   {
+    "name": "High glass windows",
+    "grid": 1,
+    "cells": [
+     1
+    ],
+    "risk": "high",
+    "reason": "glass may shatter",
+    "object_id": "o2"
+   },
+   {
+    "name": "Wooden dresser",
+    "grid": 5,
+    "cells": [
+     5,
+     6
+    ],
+    "risk": "mid",
+    "reason": "not anchored, may topple",
+    "object_id": "o8"
+   },
+   {
+    "name": "Track lights",
+    "grid": 2,
+    "cells": [
+     2
+    ],
+    "risk": "mid",
+    "reason": "overhead item may fall",
+    "object_id": "o5"
+   },
+   {
+    "name": "Wall shelf with bottles",
+    "grid": 2,
+    "cells": [
+     2,
+     3
+    ],
+    "risk": "mid",
+    "reason": "overhead item may fall",
+    "object_id": "o10"
+   },
+   {
+    "name": "Portable heater",
+    "grid": 5,
+    "cells": [
+     5,
+     6
+    ],
+    "risk": "mid",
+    "reason": "heat or flame source",
+    "object_id": "o15"
+   },
+   {
+    "name": "Clutter on tables",
+    "grid": 6,
+    "cells": [
+     6
+    ],
+    "risk": "low",
+    "reason": "trip hazard",
+    "object_id": "o16"
+   }
+  ],
+  "safe_spots": [
+   {
+    "name": "Kneel next to an interior wall, bend over to protect vital organs and cover your head and neck with your arms. Stay away from the glass double door; stay away from the windows. Not the round marble table: it is next to glass",
+    "grid": 5,
+    "why": "Kneel next to an interior wall, bend over to protect vital organs and cover your head and neck with your arms. Stay away from the glass double door; stay away from the windows. Not the round marble table: it is next to glass"
+   }
+  ],
+  "exits": [
+   {
+    "name": "Glass double door",
+    "grid": 4,
+    "cells": [
+     1,
+     4
+    ],
+    "object_id": "o1",
+    "confirmed": true
+   }
+  ],
+  "pet_hide_spots": [
+   {
+    "name": "Sofa-bed with blankets",
+    "grid": 8
+   }
+  ]
+ }
+}

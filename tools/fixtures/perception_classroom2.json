@@ -1,0 +1,267 @@
+{
+ "source": "claude-sonnet-5-5 perception, 2026-12-08 probe",
+ "photo": "test_photos/classroom2.jpg",
+ "size": [
+  1707,
+  1280
+ ],
+ "raw": {
+  "space_type": "classroom",
+  "summary": "一间坐满学生的教室，学生多数使用笔记本电脑。前方有投影幕布和绿色黑板，天花板上悬挂着长条形灯具和投影仪，左侧墙上有两扇被白色卷帘遮住的窗户。",
+  "crowd": "many",
+  "seating": "tablet_arm_chairs",
+  "image_quality": "ok",
+  "objects": [
+   {
+    "id": "obj_1",
+    "label": "多排扶手小桌板椅（数十把）",
+    "kind": "tablet_arm_chair",
+    "material": "mixed",
+    "bbox": [
+     0,
+     680,
+     1707,
+     1280
+    ],
+    "confidence": 0.95,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": true,
+     "sturdy": false,
+     "gap_under": true,
+     "anchored": "unknown",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_2",
+    "label": "悬挂式长条LED灯具",
+    "kind": "pendant_light",
+    "material": "metal",
+    "bbox": [
+     200,
+     85,
+     1322,
+     525
+    ],
+    "confidence": 0.92,
+    "attrs": {
+     "overhead": true,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_3",
+    "label": "吊装投影仪",
+    "kind": "projector",
+    "material": "mixed",
+    "bbox": [
+     598,
+     255,
+     740,
+     418
+    ],
+    "confidence": 0.93,
+    "attrs": {
+     "overhead": true,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_4",
+    "label": "投影幕布（正在投影）",
+    "kind": "projector_screen",
+    "material": "fabric",
+    "bbox": [
+     1040,
+     448,
+     1255,
+     675
+    ],
+    "confidence": 0.93,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": true,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_5",
+    "label": "绿色黑板",
+    "kind": "whiteboard",
+    "material": "mixed",
+    "bbox": [
+     866,
+     572,
+     1660,
+     725
+    ],
+    "confidence": 0.85,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": true,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_6",
+    "label": "被白色卷帘遮住的窗户（左侧）",
+    "kind": "window",
+    "material": "unknown",
+    "bbox": [
+     153,
+     318,
+     415,
+     700
+    ],
+    "confidence": 0.8,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": true,
+     "tall": true,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_7",
+    "label": "被白色卷帘遮住的窗户（中间）",
+    "kind": "window",
+    "material": "unknown",
+    "bbox": [
+     604,
+     410,
+     749,
+     690
+    ],
+    "confidence": 0.8,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": true,
+     "tall": true,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_8",
+    "label": "墙上的扬声器",
+    "kind": "other",
+    "material": "plastic",
+    "bbox": [
+     1305,
+     337,
+     1340,
+     364
+    ],
+    "confidence": 0.6,
+    "attrs": {
+     "overhead": true,
+     "wall_mounted": true,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_9",
+    "label": "墙上的蓝色告示牌",
+    "kind": "wall_art",
+    "material": "unknown",
+    "bbox": [
+     1300,
+     632,
+     1375,
+     672
+    ],
+    "confidence": 0.55,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": true,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "yes",
+     "leads_outside": "unknown"
+    }
+   },
+   {
+    "id": "obj_10",
+    "label": "书桌上的多台笔记本电脑",
+    "kind": "monitor",
+    "material": "metal",
+    "bbox": [
+     190,
+     830,
+     1515,
+     1280
+    ],
+    "confidence": 0.8,
+    "attrs": {
+     "overhead": false,
+     "wall_mounted": false,
+     "tall": false,
+     "heat_or_flame": false,
+     "flammable_soft": false,
+     "blocks_path": false,
+     "sturdy": false,
+     "gap_under": false,
+     "anchored": "no",
+     "leads_outside": "unknown"
+    }
+   }
+  ]
+ }
+}

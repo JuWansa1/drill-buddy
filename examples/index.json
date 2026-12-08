@@ -1,0 +1,102 @@
+{
+ "examples": [
+  {
+   "title": {
+    "zh": "教室 · 地震",
+    "en": "Classroom · earthquake"
+   },
+   "scenario": "earthquake",
+   "profile": {
+    "space_name": "教室",
+    "area": "UC Berkeley",
+    "pets": [],
+    "mobility": "normal",
+    "car": false
+   },
+   "model": "claude-sonnet-5-5",
+   "generated": "2026-12-08 07:30",
+   "seconds": 57,
+   "verified": true,
+   "verified_by": "Sarah Li",
+   "verified_at": "2026-12-08",
+   "id": "classroom-quake",
+   "base": "examples/classroom-quake/"
+  },
+  {
+   "title": {
+    "zh": "山上的家 · 地震",
+    "en": "Hillside home · earthquake"
+   },
+   "scenario": "earthquake",
+   "profile": {
+    "space_name": "客厅",
+    "area": "Berkeley Hills",
+    "pets": [
+     {
+      "species": "cat",
+      "count": 5
+     }
+    ],
+    "mobility": "normal",
+    "car": true
+   },
+   "model": "claude-sonnet-5-5",
+   "generated": "2026-12-08 07:33",
+   "seconds": 69,
+   "verified": true,
+   "verified_by": "Sarah Li",
+   "verified_at": "2026-12-08",
+   "id": "home-quake",
+   "base": "examples/home-quake/"
+  },
+  {
+   "title": {
+    "zh": "山上的家 · 山火 · 5 只猫",
+    "en": "Hillside home · wildfire · 5 cats"
+   },
+   "scenario": "wildfire",
+   "profile": {
+    "space_name": "客厅",
+    "area": "Berkeley Hills",
+    "pets": [
+     {
+      "species": "cat",
+      "count": 5
+     }
+    ],
+    "mobility": "normal",
+    "car": true
+   },
+   "model": "claude-sonnet-5-5",
+   "generated": "2026-12-08 07:32",
+   "seconds": 72,
+   "verified": true,
+   "verified_by": "Sarah Li",
+   "verified_at": "2026-12-08",
+   "id": "home-wildfire",
+   "base": "examples/home-wildfire/"
+  },
+  {
+   "title": {
+    "zh": "大教室 · 地震",
+    "en": "Lecture room · earthquake"
+   },
+   "scenario": "earthquake",
+   "profile": {
+    "space_name": "教室",
+    "area": "UC Berkeley",
+    "pets": [],
+    "mobility": "normal",
+    "car": false
+   },
+   "model": "claude-sonnet-5-5",
+   "generated": "2026-12-08 07:31",
+   "seconds": 53,
+   "verified": true,
+   "verified_by": "Sarah Li",
+   "verified_at": "2026-12-08",
+   "id": "lecture-quake",
+   "base": "examples/lecture-quake/"
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "source": "ai",
+ "drill": {
+  "title": "客厅地震演练：摇晃中的五只猫",
+  "prologue": "Berkeley Hills 的客厅里一切如常，猫在沙发、毯子和椅子上打盹。大地忽然一震，演练开始。",
+  "acts": [
+   {
+    "id": 1,
+    "narration": "客厅开始剧烈摇晃，玻璃对开门嗡嗡作响，睡在沙发上的猫惊跳起来。你必须马上决定怎么保护自己。",
+    "ref_object_ids": [
+     "o1",
+     "o13",
+     "o17"
+    ],
+    "timer": 10,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "钻到圆形大理石桌下面，抓住桌腿",
+      "correct": false,
+      "rule_id": "EQ1",
+      "feedback": "圆形大理石桌紧挨着玻璃，躲在下面可能被碎玻璃击中，并不安全。",
+      "consequence": "碎玻璃崩落到桌边，你被困在桌下，进退两难。"
+     },
+     {
+      "id": "B",
+      "text": "跪到内墙边，身体前倾护住脏器，双臂护住头颈，远离玻璃对开门",
+      "correct": true,
+      "rule_id": "EQ1",
+      "feedback": "跪在内墙边并护住头颈，能避开玻璃和坠落物，是这个房间里最稳妥的保护动作。",
+      "consequence": ""
+     },
+     {
+      "id": "C",
+      "text": "冲向玻璃对开门，想直接跑到屋外",
+      "correct": false,
+      "rule_id": "EQ3",
+      "feedback": "摇晃时往外跑容易摔倒，还会撞上玻璃，应留在原地保护自己。",
+      "consequence": "你在晃动中站不稳，被门边的碎玻璃划伤，还摔倒在地。"
+     }
+    ],
+    "focus_grid": 4
+   },
+   {
+    "id": 2,
+    "narration": "轨道射灯剧烈摆动，墙上置物架上的东西接连掉落。有人喊着要躲到木质五斗柜旁边，毯子里的猫也尖叫着乱窜。",
+    "ref_object_ids": [
+     "o5",
+     "o10",
+     "o8",
+     "o19"
+    ],
+    "timer": 7,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "挪到木质五斗柜旁边，觉得有个大家具靠着更踏实",
+      "correct": false,
+      "rule_id": "EQ2",
+      "feedback": "木质五斗柜有倾倒风险，靠近它容易被砸到。",
+      "consequence": "五斗柜晃动着向前倾，你被迫狼狈地躲闪，差点被压住。"
+     },
+     {
+      "id": "B",
+      "text": "爬起来去抓毯子里的猫，把它抱在怀里",
+      "correct": false,
+      "rule_id": "EQ6",
+      "feedback": "摇晃时追宠物会让你离开安全位置，应先保护自己，停了再找。",
+      "consequence": "你在晃动中被掉落的东西砸中肩背，猫也挣脱跑远了。"
+     },
+     {
+      "id": "C",
+      "text": "留在内墙边，继续护住头颈，避开射灯、置物架和五斗柜",
+      "correct": true,
+      "rule_id": "EQ2",
+      "feedback": "远离悬挂物、高柜和置物架，并保持护头姿势，能最大限度减少被砸伤的风险。",
+      "consequence": ""
+     }
+    ],
+    "focus_grid": 2
+   },
+   {
+    "id": 3,
+    "narration": "摇晃停了，屋里一片狼藉，地上散落着碎片和桌面杂物。你得尽快撤离，右侧落地玻璃窗已经裂开。",
+    "ref_object_ids": [
+     "o3",
+     "o1",
+     "o16"
+    ],
+    "timer": 5,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "穿好鞋，绕开碎片和杂物，按出口路线从玻璃对开门小心走出去",
+      "correct": true,
+      "rule_id": "EQ4",
+      "feedback": "摇晃停止后按出口路线撤离，并小心绕开碎玻璃，是正确的做法。",
+      "consequence": ""
+     },
+     {
+      "id": "B",
+      "text": "直接从裂开的右侧落地玻璃窗翻出去，觉得这样更近",
+      "correct": false,
+      "rule_id": "EQ2",
+      "feedback": "裂开的落地玻璃窗随时可能继续碎落，不应当作出口，应走正常出口。",
+      "consequence": "玻璃在你翻越时碎裂，划伤了手和腿，耽误了撤离。"
+     },
+     {
+      "id": "C",
+      "text": "出了门就贴着房子外墙站着，等人来接",
+      "correct": false,
+      "rule_id": "EQ5",
+      "feedback": "到室外后要远离建筑外墙、玻璃和电线，应走到空旷处。",
+      "consequence": "余震来临，外墙上的玻璃和碎块掉落，你就站在下面。"
+     }
+    ],
+    "focus_grid": 6
+   }
+  ]
+ },
+ "weak_due": [],
+ "protect": {
+  "level": "L4",
+  "action_key": "interior_wall",
+  "rule_id": "EQ1",
+  "target_object_id": null,
+  "avoid": [
+   {
+    "reason": "glass",
+    "kind": "door",
+    "object_ids": [
+     "o1"
+    ],
+    "label": "玻璃对开门",
+    "label_en": "Glass double door"
+   },
+   {
+    "reason": "glass",
+    "kind": "window",
+    "object_ids": [
+     "o3",
+     "o2"
+    ],
+    "label": "右侧落地玻璃窗",
+    "label_en": "Right glass window"
+   }
+  ],
+  "rejected_shelters": [
+   {
+    "object_id": "o13",
+    "label": "圆形大理石桌",
+    "label_en": "Round marble table",
+    "reason": "glass",
+    "near_object_id": "o3",
+    "text": "圆形大理石桌挨着玻璃，不建议躲在下面"
+   }
+  ],
+  "text": "跪到内墙边，身体前倾护住脏器，双臂护住头颈。远离玻璃对开门；远离窗户。圆形大理石桌挨着玻璃，不建议躲在下面"
+ },
+ "trace": [
+  {
+   "purpose": "director",
+   "model": "claude-sonnet-5-5",
+   "attempt": 1,
+   "ms": 23024,
+   "status": 200,
+   "input_tokens": 2660,
+   "output_tokens": 2799
+  },
+  {
+   "step": "director.validate",
+   "ms": 23025,
+   "ok": true,
+   "errors": []
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "source": "ai",
+ "drill": {
+  "title": "Shake in the Lecture Room",
+  "prologue": "You are in a classroom at UC Berkeley, mid-lecture. The floor suddenly jolts, and everyone looks up at once.",
+  "acts": [
+   {
+    "id": 1,
+    "narration": "The room starts shaking, and the Suspended linear light overhead begins to sway. The Tablet-arm chairs rattle, and someone near the door is already standing up.",
+    "ref_object_ids": [
+     "obj1",
+     "obj2"
+    ],
+    "timer": 10,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "Drop in front of your seat between the rows, get under the writing tablet of the Tablet-arm chairs as best you can, and cover your head and neck with your arms.",
+      "correct": true,
+      "rule_id": "EQ1",
+      "feedback": "Right: in a classroom you drop in front of your seat or between rows and protect your head and neck.",
+      "consequence": ""
+     },
+     {
+      "id": "B",
+      "text": "Jump up and push toward the door to get out as fast as you can.",
+      "correct": false,
+      "rule_id": "EQ3",
+      "feedback": "Moving while the floor shakes is how people fall or get hit; you stay put until it stops.",
+      "consequence": "You stumble in the aisle and fall, and a chair slides into your legs before you reach the door."
+     },
+     {
+      "id": "C",
+      "text": "Grab your Backpack off the floor and hold it up over your head while staying on your feet.",
+      "correct": false,
+      "rule_id": "EQ1",
+      "feedback": "Standing leaves you exposed and unsteady; you need to drop down and cover your head and neck with your arms.",
+      "consequence": "You lose your balance on the shaking floor and are thrown against the chairs, with nothing protecting your head or neck."
+     }
+    ],
+    "focus_grid": 8
+   },
+   {
+    "id": 2,
+    "narration": "The shaking continues and the Ceiling-mounted projector rattles on its mount. A classmate grabs your sleeve and pulls you toward the Window behind roller shade, saying it's clear of the lights.",
+    "ref_object_ids": [
+     "obj4",
+     "obj6",
+     "obj2"
+    ],
+    "timer": 7,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "Stay down between the rows with your head and neck covered, and don't follow your classmate.",
+      "correct": true,
+      "rule_id": "EQ2",
+      "feedback": "Right: you stay low and keep away from the glass window and the overhead fixtures.",
+      "consequence": ""
+     },
+     {
+      "id": "B",
+      "text": "Follow your classmate to the Window behind roller shade, since it's away from the lights.",
+      "correct": false,
+      "rule_id": "EQ2",
+      "feedback": "Window glass can shatter in shaking, and you should stay well away from it.",
+      "consequence": "The glass cracks behind the shade, and shards scatter across the floor near where you are standing."
+     },
+     {
+      "id": "C",
+      "text": "Crouch right under the Ceiling-mounted projector because it looks bolted down.",
+      "correct": false,
+      "rule_id": "EQ2",
+      "feedback": "Anything hanging from the ceiling can come loose, so you shouldn't stay directly under it.",
+      "consequence": "The projector mount shakes loose and swings down, missing your head only barely as you scramble away."
+     }
+    ],
+    "focus_grid": 4
+   },
+   {
+    "id": 3,
+    "narration": "The shaking stops. Dust hangs in the air, and no exit is clearly visible from where you are. The Backpack is still on the floor and the room is filling with voices.",
+    "ref_object_ids": [
+     "obj10",
+     "obj5"
+    ],
+    "timer": 5,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "Get up carefully, step around the Backpack, and head for the stairs along the posted evacuation route with everyone else.",
+      "correct": true,
+      "rule_id": "EQ4",
+      "feedback": "Right: once the shaking stops you evacuate by the stairs and follow the exit route.",
+      "consequence": ""
+     },
+     {
+      "id": "B",
+      "text": "Head for the elevator, since it's the quickest way down.",
+      "correct": false,
+      "rule_id": "EQ4",
+      "feedback": "Elevators can stall or fail after a quake; you take the stairs.",
+      "consequence": "The elevator stops between floors after an aftershock, and you are stuck in it."
+     },
+     {
+      "id": "C",
+      "text": "Pull up the roller shade at the Window and wait for someone to come get you.",
+      "correct": false,
+      "rule_id": "EQ2",
+      "feedback": "Staying beside glass is dangerous in aftershocks, and waiting delays your evacuation.",
+      "consequence": "An aftershock hits while you stand beside the glass, and you lose precious time getting out."
+     }
+    ],
+    "focus_grid": 9
+   }
+  ]
+ },
+ "weak_due": [],
+ "protect": {
+  "level": "L2",
+  "action_key": "between_seats",
+  "rule_id": "EQ1",
+  "target_object_id": null,
+  "avoid": [
+   {
+    "reason": "overhead",
+    "kind": "pendant_light",
+    "object_ids": [
+     "obj2",
+     "obj3"
+    ],
+    "label": "悬挂长条灯",
+    "label_en": "Suspended linear light"
+   },
+   {
+    "reason": "glass",
+    "kind": "window",
+    "object_ids": [
+     "obj6",
+     "obj5"
+    ],
+    "label": "卷帘后的窗户",
+    "label_en": "Window behind roller shade"
+   },
+   {
+    "reason": "overhead",
+    "kind": "projector",
+    "object_ids": [
+     "obj4"
+    ],
+    "label": "吊装投影仪",
+    "label_en": "Ceiling-mounted projector"
+   }
+  ],
+  "rejected_shelters": [],
+  "text": "Drop in front of your seat or between rows, get under the writing tablet as best you can and cover your head and neck; do not push toward the door while it shakes. Don't stay right under the hanging lights; stay away from the windows; don't stay right under the ceiling-mounted projector"
+ },
+ "trace": [
+  {
+   "purpose": "director",
+   "model": "claude-sonnet-5-5",
+   "attempt": 1,
+   "ms": 19242,
+   "status": 200,
+   "input_tokens": 2292,
+   "output_tokens": 2387
+  },
+  {
+   "step": "director.validate",
+   "ms": 19243,
+   "ok": true,
+   "errors": []
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "source": "ai",
+ "drill": {
+  "title": "山火：划掉的那条警告",
+  "prologue": "三小时前收到撤离警告，你划掉了：每年都发，从来没烧起来过。",
+  "acts": [
+   {
+    "id": 1,
+    "narration": "你抬头，高窗玻璃外的天空泛着灰黄，远处有一股黑烟正升起来。客厅里的猫开始不安地走动，你的手机还没有新通知。",
+    "ref_object_ids": [
+     "obj2"
+    ],
+    "timer": 10,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "不再等官方通知，立刻开始撤离",
+      "correct": true,
+      "rule_id": "WF7",
+      "feedback": "看到烟或火光就该走，官方撤离令可能来得太晚。",
+      "consequence": ""
+     },
+     {
+      "id": "B",
+      "text": "走到高窗玻璃边拍几张照片，看烟往哪个方向飘",
+      "correct": false,
+      "rule_id": "WF7",
+      "feedback": "拍照观察是在耗时间，看到烟本身就是该走的信号。",
+      "consequence": "你站在窗边看了几分钟，烟越压越近，能用来撤离的时间被白白用掉了。"
+     },
+     {
+      "id": "C",
+      "text": "先刷手机，等 AC Alert 再发新通知",
+      "correct": false,
+      "rule_id": "WF7",
+      "feedback": "官方通知可能延迟，没收到通知不等于安全。",
+      "consequence": "手机一直没有响，你等了又等，烟已经飘到了山坡下面。"
+     }
+    ],
+    "focus_grid": 1
+   },
+   {
+    "id": 2,
+    "narration": "你只有 5 分钟。灰猫、毯子里的猫和椅上的猫已经抓到了，灰白猫和橘白猫却躲进了白色大沙发床下，怎么叫都不出来。",
+    "ref_object_ids": [
+     "obj7",
+     "obj17",
+     "obj18",
+     "obj19",
+     "obj20",
+     "obj21"
+    ],
+    "timer": 7,
+    "budget_text": "时间预算：5 分钟",
+    "options": [
+     {
+      "id": "A",
+      "text": "把白色大沙发床整个拖开，不抓到两只猫不走",
+      "correct": false,
+      "rule_id": "WF8",
+      "feedback": "没有时间上限，会把自己和已抓到的猫一起拖进危险。",
+      "consequence": "沙发床太重，你耗尽了预算，浓烟已经灌进客厅，出门变得更危险。"
+     },
+     {
+      "id": "B",
+      "text": "最多再试一次，够不着就放弃；带上已抓到的三只猫和应急包，关好门窗、开灯，离开后告诉消防人员还有两只猫在客厅沙发床下",
+      "correct": true,
+      "rule_id": "WF8",
+      "feedback": "设时间上限、只带够得着的，再把剩下宠物的数量和位置告诉消防员。",
+      "consequence": ""
+     },
+     {
+      "id": "C",
+      "text": "放弃沙发床下的猫，带着另外三只直接走，什么也不说",
+      "correct": false,
+      "rule_id": "WF8",
+      "feedback": "不告诉消防人员，就没人知道还有猫困在屋里。",
+      "consequence": "消防员不知道屋里还有两只猫，没人去沙发床边查看。"
+     }
+    ],
+    "focus_grid": 8
+   },
+   {
+    "id": 3,
+    "narration": "你开车下山，前面的路被堵死，烟越来越浓，车窗外一片昏黄。",
+    "ref_object_ids": [],
+    "timer": 5,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "下车沿着山路徒步往下跑",
+      "correct": false,
+      "rule_id": "WF9",
+      "feedback": "徒步是最后手段，在浓烟里跑比车里更危险。",
+      "consequence": "你在浓烟里呛得睁不开眼，很快就迷失了方向，也离开了车的保护。"
+     },
+     {
+      "id": "B",
+      "text": "把车停到没有植被的地方，留在车里，开着引擎、关窗、空调内循环，趴在地板上盖好棉毯，打 911",
+      "correct": true,
+      "rule_id": "WF9",
+      "feedback": "车是目前最好的屏障，关窗、内循环、趴下盖毯再呼救，这是被困时的标准做法。",
+      "consequence": ""
+     },
+     {
+      "id": "C",
+      "text": "掉头开回家，去找沙发床下那两只猫",
+      "correct": false,
+      "rule_id": "WF5",
+      "feedback": "离开后不要回去找宠物，回头只会把你自己送回火场。",
+      "consequence": "回头的路已被烟封住，你耽误了时间，也失去了逃生的机会。"
+     }
+    ],
+    "focus_grid": 5
+   }
+  ]
+ },
+ "weak_due": [],
+ "protect": {
+  "level": "WF",
+  "action_key": "evacuate_now",
+  "rule_id": "WF7",
+  "target_object_id": null,
+  "avoid": [],
+  "rejected_shelters": [],
+  "text": "看到烟或火光就立刻撤离，不要等撤离令"
+ },
+ "trace": [
+  {
+   "purpose": "director",
+   "model": "claude-sonnet-5-5",
+   "attempt": 1,
+   "ms": 23869,
+   "status": 200,
+   "input_tokens": 2813,
+   "output_tokens": 3016
+  },
+  {
+   "step": "director.validate",
+   "ms": 23870,
+   "ok": true,
+   "errors": []
+  }
+ ]
+}

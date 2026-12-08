@@ -1,0 +1,144 @@
+{
+ "source": "ai",
+ "drill": {
+  "title": "Smoke Over the Hills",
+  "prologue": "Three hours ago you got an evacuation warning and swiped it away: it goes out every year, and it has never burned.",
+  "acts": [
+   {
+    "id": 1,
+    "narration": "You look up and see grey smoke rolling past the Upper glass windows, and the light in the living room turns orange. Your phone is still quiet, and five cats are somewhere in the room.",
+    "ref_object_ids": [
+     "obj2"
+    ],
+    "timer": 10,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "Leave now: grab the go-bag and carriers and head for the car without waiting for an official order.",
+      "correct": true,
+      "rule_id": "WF7",
+      "feedback": "Right: smoke or flame means leave immediately, since an order may never arrive in time.",
+      "consequence": ""
+     },
+     {
+      "id": "B",
+      "text": "Keep refreshing your phone for an official evacuation order before you move.",
+      "correct": false,
+      "rule_id": "WF7",
+      "feedback": "Wrong: waiting for an order burns minutes you do not have, and alerts can lag behind the fire.",
+      "consequence": "Ten minutes slip away while you refresh. Embers are now landing on the road, and your window to leave calmly is gone."
+     },
+     {
+      "id": "C",
+      "text": "Step outside through the Glass double doors to film the smoke and judge how close it is.",
+      "correct": false,
+      "rule_id": "WF7",
+      "feedback": "Wrong: sightseeing is not a decision, and seeing smoke is already the signal to go.",
+      "consequence": "You lose precious minutes outside. The wind shifts and the smoke thickens before you have packed anything."
+     }
+    ],
+    "focus_grid": 1
+   },
+   {
+    "id": 2,
+    "narration": "Three cats are already in carriers by the door, but the last two have squeezed under the Large sofa bed and will not come out. You have five minutes before you must be in the car.",
+    "ref_object_ids": [
+     "obj7",
+     "obj20",
+     "obj21"
+    ],
+    "timer": 7,
+    "budget_text": "Time budget: 5 minutes",
+    "options": [
+     {
+      "id": "A",
+      "text": "Keep trying to coax the last two cats out and drag the Large sofa bed aside, however long it takes.",
+      "correct": false,
+      "rule_id": "WF8",
+      "feedback": "Wrong: with no hard time limit, one stubborn cat can cost you everyone, including yourself.",
+      "consequence": "The five minutes run out while you are still on your knees. Smoke is seeping into the house and the road is getting worse."
+     },
+     {
+      "id": "B",
+      "text": "Take the carriers and go-bag, close the doors and windows, leave the lights on, and tell firefighters two cats remain under the Large sofa bed.",
+      "correct": true,
+      "rule_id": "WF8",
+      "feedback": "Right: take only reachable pets and the go-bag, secure the house, and report how many pets remain and where.",
+      "consequence": ""
+     },
+     {
+      "id": "C",
+      "text": "Throw open the Upper glass windows so the hiding cats can run out on their own.",
+      "correct": false,
+      "rule_id": "WF8",
+      "feedback": "Wrong: open windows let embers in and the cats are unlikely to come out into the smoke.",
+      "consequence": "Embers drift in through the open windows. You still have no cats and are now running out of time."
+     }
+    ],
+    "focus_grid": 8
+   },
+   {
+    "id": 3,
+    "narration": "Halfway down the hill a fallen branch and thick smoke block the road, and the carriers shake as the cats yowl. You cannot go forward.",
+    "ref_object_ids": [],
+    "timer": 5,
+    "budget_text": "",
+    "options": [
+     {
+      "id": "A",
+      "text": "Jump out and run down the road on foot through the smoke, carrying as many carriers as you can.",
+      "correct": false,
+      "rule_id": "WF9",
+      "feedback": "Wrong: leaving the car on foot is a last resort, because smoke and heat outside are far more dangerous than the car.",
+      "consequence": "The smoke burns your lungs within seconds. You cannot see the road and you are far from help."
+     },
+     {
+      "id": "B",
+      "text": "Park clear of vegetation, stay inside with the engine running and windows closed, set the AC to recirculate, lie on the floor under a cotton or wool blanket, and call 911.",
+      "correct": true,
+      "rule_id": "WF9",
+      "feedback": "Right: a closed car with recirculating air and a blanket is the best shelter when trapped, and 911 needs to know where you are.",
+      "consequence": ""
+     },
+     {
+      "id": "C",
+      "text": "Roll the windows down a little to see better and breathe, and keep the AC on fresh air.",
+      "correct": false,
+      "rule_id": "WF9",
+      "feedback": "Wrong: open windows and fresh-air mode pull smoke and heat straight into the cabin.",
+      "consequence": "Smoke floods the car. You cough hard, the cats panic, and you can no longer see or think clearly."
+     }
+    ],
+    "focus_grid": 5
+   }
+  ]
+ },
+ "weak_due": [],
+ "protect": {
+  "level": "WF",
+  "action_key": "evacuate_now",
+  "rule_id": "WF7",
+  "target_object_id": null,
+  "avoid": [],
+  "rejected_shelters": [],
+  "text": "See smoke or flame? Leave now, do not wait for an order"
+ },
+ "trace": [
+  {
+   "purpose": "director",
+   "model": "claude-sonnet-5-5",
+   "attempt": 1,
+   "ms": 22618,
+   "status": 200,
+   "input_tokens": 2800,
+   "output_tokens": 2821
+  },
+  {
+   "step": "director.validate",
+   "ms": 22618,
+   "ok": true,
+   "errors": []
+  }
+ ]
+}
