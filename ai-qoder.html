@@ -52,8 +52,14 @@
   .run{margin:10px 0 2px}
   .run .track{height:28px;border-radius:8px;background:var(--line);position:relative;overflow:hidden}
   .run .fill{position:absolute;inset:0 auto 0 0;width:0;background:color-mix(in srgb,var(--accent) 70%,transparent)}
-  .run .fix{position:absolute;inset:0 0 0 auto;width:0;background:color-mix(in srgb,var(--danger) 70%,transparent)}
-  .run .cap{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+  .run .track{display:flex}
+  .run .plan{flex:0 0 12%;background:color-mix(in srgb,var(--safe) 70%,transparent)}
+  .run .fill{position:relative;inset:auto;flex:0 0 0;width:auto;transition:flex-basis 2.2s linear}
+  .run .mark{flex:0 0 4px;background:var(--danger);opacity:0;transition:opacity .3s}
+  .run .rest{flex:1;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--danger);background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--danger) 18%,transparent) 6px 12px);opacity:0;transition:opacity .6s}
+  .run .cap3{display:grid;grid-template-columns:12% 40% 14% 1fr;font-size:12px;color:var(--muted);margin-top:4px;gap:4px}
+  .run .cap3 .warn{color:var(--danger);font-weight:700}
+  @media (max-width:640px){.run .cap3{grid-template-columns:1fr 1fr}}
   ol.wish{padding-left:0;list-style:none;counter-reset:w;margin:0}
   ol.wish li{counter-increment:w;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
   ol.wish li:last-child{border-bottom:0}
@@ -191,6 +197,8 @@
     <span class="pill good en">Testing real pages in the built-in browser</span><span class="pill good zh">在内置浏览器里测试真实页面</span>
 
     <h3 style="margin-top:18px" class="en">Where I lost time</h3><h3 style="margin-top:18px" class="zh">我损失时间的地方</h3>
+    <p class="muted en">These are pain points from actual use, not feature requests. Qoder may already have answers to some of them; if so, those answers didn't reach me while I was working.</p>
+    <p class="muted zh">下面是我真实使用中的痛点，不是功能清单。其中一些 Qoder 可能已经有解决办法，但在我做项目的过程中，这些办法没有帮到我。</p>
 
     <div class="fr loop">
       <div class="head"><span class="where">User flow</span><h3 class="en">Editing the Agent Team pulls me out of the conversation</h3><h3 class="zh">编辑 Agent Team 会把我从对话里拉出来</h3></div>
@@ -205,50 +213,41 @@
         <path id="back" d="M480 88 V108 H80 V90" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ar)"/>
         <circle r="6" fill="var(--accent)"><animateMotion dur="4s" repeatCount="indefinite" path="M80 52 H280 H480 V108 H80 Z"/></circle>
       </svg>
-      <div class="ask"><span class="en">Ask: let me create and edit Agent Team roles inline, from the same conversation.</span><span class="zh">建议：在同一个对话里直接创建和修改 Agent Team 的角色。</span></div>
     </div>
 
     <div class="fr">
       <div class="head"><span class="where">User flow</span><h3 class="en">Context doesn't follow the project across sessions</h3><h3 class="zh">上下文不会跟着项目走</h3></div>
       <p class="muted en">I started in a "Hackathon" session, then opened a separate "Presentation / Drill" session to prepare the submission. Nothing carried over: I pasted the PRD again by hand, and project memory wasn't being managed for me.</p>
       <p class="muted zh">我最早在 Recent 里的"Hackathon"会话开始，后来为提交单独开了"Presentation / Drill"会话。两边没有衔接：PRD 要我手动再贴一遍，项目记忆也没有被管理起来。</p>
-      <div class="ask"><span class="en">Ask: project-level memory that new sessions inherit, with a way to see and edit what it remembers.</span><span class="zh">建议：项目级记忆，新会话自动继承，并且我能看到、能修改它记住了什么。</span></div>
     </div>
 
     <div class="fr">
-      <div class="head"><span class="where"><span class="en">Speed and preview</span><span class="zh">速度与预览</span></span><h3 class="en">Long runs with no checkpoint</h3><h3 class="zh">长时间运行，中途没有确认点</h3></div>
-      <p class="muted en">It wrote a long stretch of work with no way for me to confirm the direction. I could only watch files change. One run took about ten minutes, and then I had to go back and fix it. In a 1 to 2 hour hackathon, that is a large share of the whole build.</p>
-      <p class="muted zh">它一口气写了很长一段，我没有任何渠道确认方向，只能看着文件在变。有一次跑了大约 10 分钟，之后我还得回头修。在只有 1 到 2 小时的黑客松里，这几乎占掉了一大块时间。</p>
-      <div class="run" id="run"><div class="track"><div class="fill"></div><div class="fix"></div></div>
-        <div class="cap"><span class="en">~10 min running, no way to steer</span><span class="zh">约 10 分钟运行，无法中途调整</span><span class="en">then fixing</span><span class="zh">然后返工</span></div></div>
-      <div class="ask"><span class="en">Ask: a short plan to approve before long edits, and a live preview I can stop at.</span><span class="zh">建议：长任务开始前先给一个简短方案让我确认，并提供能随时叫停的实时预览。</span></div>
+      <div class="head"><span class="where"><span class="en">Workflow</span><span class="zh">工作流</span></span><h3 class="en">There was a plan. Problems showed up halfway, and stopping felt risky.</h3><h3 class="zh">有方案，但问题走到一半才暴露，而叫停又不敢</h3></div>
+      <p class="muted en">Qoder did give me a plan before it started. The trouble was that many plans only showed their problems once we were halfway through. At that point, if I stopped it, I didn't know whether the work before that point would be kept. So I often let it keep running, about ten minutes at a time, and fixed things afterwards. In a 1 to 2 hour hackathon, that is a large share of the whole build.</p>
+      <p class="muted zh">Qoder 其实在开始前是会出方案给我的。问题是很多方案走到一半，我才发现它有问题。这时候如果叫停，我不知道前面已经做好的东西能不能保留。所以很多时候我只能让它继续跑完，一次大约 10 分钟，然后再回头修。在只有 1 到 2 小时的黑客松里，这几乎占掉了一大块时间。</p>
+      <div class="run" id="run">
+        <div class="track"><div class="plan"></div><div class="fill"></div><div class="mark"></div><div class="rest">?</div></div>
+        <div class="cap3"><span><span class="en">plan approved</span><span class="zh">方案确认</span></span><span><span class="en">running</span><span class="zh">执行中</span></span><span class="warn"><span class="en">problem shows up halfway</span><span class="zh">走到一半发现问题</span></span><span><span class="en">stop now and lose work? or let it finish?</span><span class="zh">现在叫停会丢吗？还是让它跑完？</span></span></div>
+      </div>
+      <p class="en" style="margin-top:10px">Some of the pieces may already exist in Qoder. They just didn't help me at the moment I needed them. The issue isn't one missing button. It's the workflow as a whole: plan, run, notice a problem, stop, keep what was good. I think that loop could be designed better.</p>
+      <p class="zh" style="margin-top:10px">这里面有些功能 Qoder 可能已经有了，只是在我需要的那一刻没有帮到我。问题不在于缺某一个按钮，而在于整个工作流：出方案、执行、发现问题、叫停、保留好的部分。我觉得这一整条流程值得有更好的设计。</p>
     </div>
 
     <div class="fr">
       <div class="head"><span class="where"><span class="en">Discovery</span><span class="zh">能力认知</span></span><h3 class="en">I couldn't tell what agents are capable of</h3><h3 class="zh">我不知道 Agent 的能力上限在哪</h3></div>
       <p class="muted en">I'm not very technical, so I learn by example. I didn't find showcase tasks that showed what an agent team can really do, or where the limits are.</p>
       <p class="muted zh">我不是特别偏技术的人，主要靠例子学习。我没有找到能展示 Agent Team 真正能做到什么、边界在哪里的示例任务。</p>
-      <div class="ask"><span class="en">Ask: a small gallery of real tasks, each with what the agents did and how long it took.</span><span class="zh">建议：一个真实任务的示例库，写明 Agent 做了什么、花了多久。</span></div>
     </div>
 
     <div class="fr">
       <div class="head"><span class="where"><span class="en">Plan</span><span class="zh">版本</span></span><h3 class="en">Discussion is team-only</h3><h3 class="zh">Discussion 只有团队版</h3></div>
-      <p class="muted en">While reading about Qoder, Discussion was the feature I most wanted to try. It needs the team plan, so I never got the chance.</p>
-      <p class="muted zh">看介绍时，Discussion 是我最想试的功能，但必须是团队版，所以一直没有机会用。</p>
+      <p class="muted en">While reading about Qoder, Discussion was the feature I most wanted to try. It needs the team plan, so I never got the chance. A personal-plan version is the thing I'd most like to see.</p>
+      <p class="muted zh">看介绍时，Discussion 是我最想试的功能，但必须是团队版，所以一直没有机会用。个人版能开放 Discussion，是我最期待的。</p>
     </div>
 
     <h3 style="margin-top:18px" class="en">The bar I compare against</h3><h3 style="margin-top:18px" class="zh">我心里的比较标准</h3>
     <p class="en">It isn't a single feature. With the coding assistant I already use, I can usually describe what I want once and get work that meets or beats my expectations, with only small fixes after. That one-shot quality is the habit Qoder would need to replace. I'm not sure yet that it does, but I'm still using it and still learning.</p>
     <p class="zh">不是某一个具体功能。用我已经习惯的编程助手时，我通常说清楚一次，就能拿到达到甚至超出预期的结果，之后只需要小修。这种"一次到位"的体验，就是 Qoder 需要替代的习惯。我还不确定它已经做到，但我会继续用、继续感受。</p>
-
-    <h3 style="margin-top:18px" class="en">If I could pick, in order</h3><h3 style="margin-top:18px" class="zh">如果让我排优先级</h3>
-    <ol class="wish">
-      <li><span class="en"><b>Discussion for personal plans.</b> This is the one I'd ask for first.</span><span class="zh"><b>个人版开放 Discussion。</b>这是我最想要的一条。</span></li>
-      <li><span class="en"><b>A plan to approve before long runs,</b> plus a preview I can stop.</span><span class="zh"><b>长任务前先给方案让我确认，</b>并且有能叫停的预览。</span></li>
-      <li><span class="en"><b>Edit the Agent Team inline,</b> without leaving the conversation.</span><span class="zh"><b>不离开对话就能编辑 Agent Team。</b></span></li>
-      <li><span class="en"><b>Project memory that new sessions inherit.</b></span><span class="zh"><b>新会话自动继承的项目记忆。</b></span></li>
-      <li><span class="en"><b>A showcase of real agent tasks</b> and their limits.</span><span class="zh"><b>真实 Agent 任务的示例库</b>，并写明能力边界。</span></li>
-    </ol>
   </section>
 
   <!-- 5 OPEN -->
@@ -280,8 +279,9 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var s=e.target;s.classList.add('in');
     s.querySelectorAll('[data-count]').forEach(count);
     if(s.id==='feedback'){document.getElementById('meter').style.width='62%';
-      var r=document.getElementById('run');setTimeout(function(){r.querySelector('.fill').style.transition=reduce?'none':'width 2.4s linear';r.querySelector('.fill').style.width='72%';},300);
-      setTimeout(function(){r.querySelector('.fix').style.transition=reduce?'none':'width 1s linear';r.querySelector('.fix').style.width='28%';},reduce?0:2800);}
+      var r=document.getElementById('run'),f=r.querySelector('.fill');if(reduce)f.style.transition='none';
+      setTimeout(function(){f.style.flexBasis='42%';},300);
+      setTimeout(function(){r.querySelector('.mark').style.opacity=1;r.querySelector('.rest').style.opacity=1;},reduce?0:2600);}
     io.unobserve(s);});},{threshold:.15});
   document.querySelectorAll('.reveal').forEach(function(s){io.observe(s);});
 })();
