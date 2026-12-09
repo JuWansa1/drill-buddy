@@ -43,7 +43,8 @@
   .meter i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--danger),var(--accent),var(--safe));border-radius:999px;transition:width 1.4s ease}
   .meter-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
   .fr{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:color-mix(in srgb,var(--bg) 40%,transparent)}
-  .fr .head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .fr .head{display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap}
+  .fr .head h3{flex-basis:100%;margin-top:4px}
   .fr .where{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
   .ask{margin-top:8px;padding:8px 12px;border-left:3px solid var(--safe);background:color-mix(in srgb,var(--safe) 8%,transparent);border-radius:0 10px 10px 0;font-size:15px}
   .loop svg{width:100%;max-width:560px;display:block;margin:6px auto 0}
@@ -75,6 +76,25 @@
   .step:nth-child(2){animation-delay:1.5s}.step:nth-child(3){animation-delay:3s}.step:nth-child(4){animation-delay:4.5s}.step:nth-child(5){animation-delay:6s}
   @keyframes pulse{0%,20%{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}25%,100%{border-color:var(--line);box-shadow:none}}
   @media (prefers-reduced-motion:reduce){.step{animation:none}}
+  .dims{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+  @media (max-width:760px){.dims{grid-template-columns:1fr 1fr}}
+  .dimcard{position:relative;display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;background:color-mix(in srgb,var(--bg) 40%,transparent);transition:transform .2s,border-color .2s}
+  .dimcard:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .dimcard b{display:block;font-size:14px;margin-bottom:2px}
+  .dimcard b.zh{display:none} html[lang="zh"] .dimcard b.zh{display:block} html[lang="zh"] .dimcard b.en{display:none}
+  .dimcard span{font-size:12px;color:var(--muted);line-height:1.4}
+  .dimcard i{position:absolute;top:8px;right:10px;font-style:normal;font-weight:800;font-size:20px;color:var(--accent)}
+  .dimcard.hot{border-color:var(--accent)}
+  .dimcard.off{opacity:.45;cursor:default}.dimcard.off:hover{transform:none;border-color:var(--line)}
+  .dim{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid}
+  .dim.ste{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+  .dim.und{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 50%,transparent)}
+  .dim.obs{color:#a78bfa;border-color:#a78bfa80}
+  .dim.tru{color:var(--safe);border-color:color-mix(in srgb,var(--safe) 50%,transparent)}
+  .dim.ui{color:var(--muted);border-color:var(--line)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:13px;font-weight:700}
+  .split .miss{padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
+  .split .hit{padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--safe) 12%,transparent);color:var(--safe)}
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
   .zh{display:none}
   html[lang="zh"] .en{display:none} html[lang="zh"] .zh{display:block}
@@ -196,12 +216,20 @@
     <span class="pill good en">Analysis-only research and review</span><span class="pill good zh">只分析、不改代码的调研与评审</span>
     <span class="pill good en">Testing real pages in the built-in browser</span><span class="pill good zh">在内置浏览器里测试真实页面</span>
 
-    <h3 style="margin-top:18px" class="en">Where I lost time</h3><h3 style="margin-top:18px" class="zh">我损失时间的地方</h3>
-    <p class="muted en">These are pain points from actual use, not feature requests. Qoder may already have answers to some of them; if so, those answers didn't reach me while I was working.</p>
-    <p class="muted zh">下面是我真实使用中的痛点，不是功能清单。其中一些 Qoder 可能已经有解决办法，但在我做项目的过程中，这些办法没有帮到我。</p>
+    <h3 style="margin-top:22px" class="en">Where I lost time, sorted by how researchers evaluate coding agents</h3><h3 style="margin-top:22px" class="zh">我损失时间的地方，按专业测评的维度来看</h3>
+    <p class="muted en">Benchmarks like SWE-bench and Terminal-Bench measure whether an agent can get the code right. I can't measure that alone, so I don't try. What I can speak to is the other half: how well the agent works <i>with</i> a person. For that I use the five collaboration dimensions from RealCLI (2026). These are pain points from real use, not feature requests. Qoder may already have answers to some of them; they just didn't reach me while I was building.</p>
+    <p class="muted zh">SWE-bench、Terminal-Bench 这类基准测的是 agent 能不能把代码写对，这一块我一个人测不了，所以不去评。我能说的是另一半：agent 和人一起工作得好不好。这里我借用 RealCLI（2026）提出的五个协作维度来整理。下面是真实使用中的痛点，不是功能清单；其中一些 Qoder 可能已经有办法，只是在我做项目时没有帮到我。</p>
+    <div class="dims">
+      <a class="dimcard" href="#p-und"><b class="en">Understandability</b><b class="zh">可理解性</b><span class="en">Can I see the plan, progress and state?</span><span class="zh">计划、进度、状态我看不看得见</span><i>1</i></a>
+      <a class="dimcard hot" href="#p-ste"><b class="en">Steerability</b><b class="zh">可引导性</b><span class="en">Can I stop, redirect, and keep earlier constraints?</span><span class="zh">能不能叫停、改方向、守住之前的约束</span><i>2</i></a>
+      <a class="dimcard" href="#p-obs"><b class="en">Observation &amp; recovery</b><b class="zh">观察与恢复</b><span class="en">Does it notice silent failures?</span><span class="zh">能不能发现静默失败</span><i>1</i></a>
+      <a class="dimcard" href="#p-tru"><b class="en">Trust calibration</b><b class="zh">信任校准</b><span class="en">Is it honest about limits and failures?</span><span class="zh">对能力边界和失败是否诚实</span><i>2</i></a>
+      <a class="dimcard off"><b class="en">Safety</b><b class="zh">安全意识</b><span class="en">Guards before risky actions</span><span class="zh">危险操作前是否把控制权交给用户</span><i>0</i></a>
+    </div>
+    <p class="muted" style="font-size:13px;margin-top:6px"><span class="en">Numbers show how many of my observations fall under each dimension. Not part of the five: the tool's own UI, and the plan tier. Context matters too: a hackathon is rapid prototyping, where speed and checkpoints matter more than in production work.</span><span class="zh">数字是我的观察落在每个维度的条数。另外两条不在五个维度内：工具界面本身，以及版本权限。场景也很关键：黑客松属于快速原型，对节奏和确认点的要求比生产环境高。</span></p>
 
     <div class="fr loop">
-      <div class="head"><span class="where">User flow</span><h3 class="en">Editing the Agent Team pulls me out of the conversation</h3><h3 class="zh">编辑 Agent Team 会把我从对话里拉出来</h3></div>
+      <div class="head"><span class="dim ui"><span class="en">Tool UI · outside the five</span><span class="zh">工具界面 · 不在五个维度内</span></span><h3 class="en">Editing the Agent Team pulls me out of the conversation</h3><h3 class="zh">编辑 Agent Team 会把我从对话里拉出来</h3></div>
       <p class="muted en">The Agent Team lives in Settings. I was discussing with Qoder, asking it to write the team's role docs, then opening Settings to paste them in, then going back to talk to the team. Every change meant another lap of this loop.</p>
       <p class="muted zh">Agent Team 的配置在 Settings 里。我一边在讨论模式里让 Qoder 帮我写角色文档，一边反复打开 Settings 去粘贴，再回去和团队沟通。每改一次，就要再绕一圈。</p>
       <svg viewBox="0 0 560 120" role="img" aria-label="Chat, Settings and Agent Team in a loop">
@@ -215,14 +243,14 @@
       </svg>
     </div>
 
-    <div class="fr">
-      <div class="head"><span class="where">User flow</span><h3 class="en">Context doesn't follow the project across sessions</h3><h3 class="zh">上下文不会跟着项目走</h3></div>
+    <div class="fr" id="p-ste">
+      <div class="head"><span class="dim ste"><span class="en">Steerability · keeping earlier constraints across sessions</span><span class="zh">可引导性 · 跨会话守住之前的约束</span></span><h3 class="en">Context doesn't follow the project across sessions</h3><h3 class="zh">上下文不会跟着项目走</h3></div>
       <p class="muted en">I started in a "Hackathon" session, then opened a separate "Presentation / Drill" session to prepare the submission. Nothing carried over: I pasted the PRD again by hand, and project memory wasn't being managed for me.</p>
       <p class="muted zh">我最早在 Recent 里的"Hackathon"会话开始，后来为提交单独开了"Presentation / Drill"会话。两边没有衔接：PRD 要我手动再贴一遍，项目记忆也没有被管理起来。</p>
     </div>
 
-    <div class="fr">
-      <div class="head"><span class="where"><span class="en">Workflow</span><span class="zh">工作流</span></span><h3 class="en">There was a plan. Problems showed up halfway, and stopping felt risky.</h3><h3 class="zh">有方案，但问题走到一半才暴露，而叫停又不敢</h3></div>
+    <div class="fr" id="p-und">
+      <div class="head"><span class="dim ste"><span class="en">Steerability · interruptibility</span><span class="zh">可引导性 · 可中断性</span></span><span class="dim und"><span class="en">Understandability · progress feedback</span><span class="zh">可理解性 · 进度反馈的颗粒度和时机</span></span><h3 class="en">There was a plan. Problems showed up halfway, and stopping felt risky.</h3><h3 class="zh">有方案，但问题走到一半才暴露，而叫停又不敢</h3></div>
       <p class="muted en">Qoder did give me a plan before it started. The trouble was that many plans only showed their problems once we were halfway through. At that point, if I stopped it, I didn't know whether the work before that point would be kept. So I often let it keep running, about ten minutes at a time, and fixed things afterwards. In a 1 to 2 hour hackathon, that is a large share of the whole build.</p>
       <p class="muted zh">Qoder 其实在开始前是会出方案给我的。问题是很多方案走到一半，我才发现它有问题。这时候如果叫停，我不知道前面已经做好的东西能不能保留。所以很多时候我只能让它继续跑完，一次大约 10 分钟，然后再回头修。在只有 1 到 2 小时的黑客松里，这几乎占掉了一大块时间。</p>
       <div class="run" id="run">
@@ -233,14 +261,21 @@
       <p class="zh" style="margin-top:10px">这里面有些功能 Qoder 可能已经有了，只是在我需要的那一刻没有帮到我。问题不在于缺某一个按钮，而在于整个工作流：出方案、执行、发现问题、叫停、保留好的部分。我觉得这一整条流程值得有更好的设计。</p>
     </div>
 
-    <div class="fr">
-      <div class="head"><span class="where"><span class="en">Discovery</span><span class="zh">能力认知</span></span><h3 class="en">I couldn't tell what agents are capable of</h3><h3 class="zh">我不知道 Agent 的能力上限在哪</h3></div>
+    <div class="fr" id="p-obs">
+      <div class="head"><span class="dim obs"><span class="en">Observation &amp; recovery · silent failures</span><span class="zh">观察与恢复 · 静默失败</span></span><span class="dim tru"><span class="en">Trust calibration · honest delivery</span><span class="zh">信任校准 · 如实交付</span></span><h3 class="en">A silent failure got through, and the researcher caught it later</h3><h3 class="zh">一个静默失败溜了过去，后来被调研角色发现</h3></div>
+      <p class="muted en">The hackathon-day build called a model that had already been retired. When the call failed, the app quietly showed sample data, and nothing told me. That's a miss on noticing silent failures and on saying so at hand-off. To be fair, it was Qoder's researcher role that later suspected the recognition chain was broken, which is what led to the fix.</p>
+      <p class="muted zh">黑客松当天的版本调用了一个已经退役的模型。调用失败后，应用悄悄换成了示例数据，没有任何提示。这在"发现静默失败"和"交付时如实说明"上都没做到。公平地说，后来正是 Qoder 的调研角色提出"识别链路可能失效"的怀疑，才促成了修复。</p>
+      <div class="split"><div class="miss"><span class="en">✕ missed at build time</span><span class="zh">✕ 构建时没发现</span></div><div class="hit"><span class="en">✓ flagged in review</span><span class="zh">✓ 评审时被指出</span></div></div>
+    </div>
+
+    <div class="fr" id="p-tru">
+      <div class="head"><span class="dim tru"><span class="en">Trust calibration · capability boundaries</span><span class="zh">信任校准 · 能力边界披露</span></span><h3 class="en">I couldn't tell what agents are capable of</h3><h3 class="zh">我不知道 Agent 的能力上限在哪</h3></div>
       <p class="muted en">I'm not very technical, so I learn by example. I didn't find showcase tasks that showed what an agent team can really do, or where the limits are.</p>
       <p class="muted zh">我不是特别偏技术的人，主要靠例子学习。我没有找到能展示 Agent Team 真正能做到什么、边界在哪里的示例任务。</p>
     </div>
 
     <div class="fr">
-      <div class="head"><span class="where"><span class="en">Plan</span><span class="zh">版本</span></span><h3 class="en">Discussion is team-only</h3><h3 class="zh">Discussion 只有团队版</h3></div>
+      <div class="head"><span class="dim ui"><span class="en">Plan tier · outside the five</span><span class="zh">版本权限 · 不在五个维度内</span></span><h3 class="en">Discussion is team-only</h3><h3 class="zh">Discussion 只有团队版</h3></div>
       <p class="muted en">While reading about Qoder, Discussion was the feature I most wanted to try. It needs the team plan, so I never got the chance. A personal-plan version is the thing I'd most like to see.</p>
       <p class="muted zh">看介绍时，Discussion 是我最想试的功能，但必须是团队版，所以一直没有机会用。个人版能开放 Discussion，是我最期待的。</p>
     </div>
@@ -248,6 +283,7 @@
     <h3 style="margin-top:18px" class="en">The bar I compare against</h3><h3 style="margin-top:18px" class="zh">我心里的比较标准</h3>
     <p class="en">It isn't a single feature. With the coding assistant I already use, I can usually describe what I want once and get work that meets or beats my expectations, with only small fixes after. That one-shot quality is the habit Qoder would need to replace. I'm not sure yet that it does, but I'm still using it and still learning.</p>
     <p class="zh">不是某一个具体功能。用我已经习惯的编程助手时，我通常说清楚一次，就能拿到达到甚至超出预期的结果，之后只需要小修。这种"一次到位"的体验，就是 Qoder 需要替代的习惯。我还不确定它已经做到，但我会继续用、继续感受。</p>
+    <p class="muted" style="font-size:13px;margin-top:14px"><span class="en">Frameworks referenced: </span><span class="zh">参考框架：</span><a href="https://arxiv.org/abs/2610.22507">RealCLI (2026)</a> · <a href="https://arxiv.org/abs/2512.23844">Dong et al., From Correctness to Collaboration (Google)</a> · <a href="https://www.swebench.com/">SWE-bench</a> · <a href="https://www.tbench.ai/">Terminal-Bench</a></p>
   </section>
 
   <!-- 5 OPEN -->
