@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drill Buddy · How we use AI and Qoder</title>
+<meta name="description" content="Drill Buddy: a photo of your room becomes a personalized emergency drill. The model perceives, deterministic rules decide, and Qoder was used as an engineering team.">
+<style>
+  :root{
+    --bg:#0b1017; --panel:#121a24; --line:#22303f; --text:#e7edf5; --muted:#9aa7b8;
+    --accent:#f5a623; --safe:#22c55e; --danger:#ef4444; --link:#7dd3fc;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f8fb; --panel:#ffffff; --line:#dfe5ee; --text:#16202c; --muted:#5b6878; --link:#0b6bcb; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+  header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);
+         backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+  .brand{font-weight:700;letter-spacing:.2px}
+  .brand span{color:var(--accent)}
+  nav{margin-left:auto;display:flex;gap:6px}
+  nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:4px 8px;border-radius:8px}
+  nav a:hover{color:var(--text);background:var(--panel)}
+  .lang{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang button{background:transparent;border:0;color:var(--muted);font-size:12px;font-weight:700;
+              padding:4px 10px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:#1a1206}
+  main{max-width:900px;margin:0 auto;padding:28px 20px 72px}
+  h1{font-size:30px;line-height:1.25;margin:8px 0 10px}
+  h2{font-size:20px;margin:0 0 12px}
+  h3{font-size:15px;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  p{margin:0 0 12px}
+  .lede{font-size:18px;color:var(--muted);max-width:70ch}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+  ul{margin:0 0 12px;padding-left:20px}
+  li{margin:0 0 8px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;
+       background:color-mix(in srgb,var(--line) 60%,transparent);padding:1px 6px;border-radius:6px}
+  table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  tr:last-child td{border-bottom:0}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat b{display:block;font-size:22px;line-height:1.2}
+  .stat span{color:var(--muted);font-size:13px}
+  .quote{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 14px;color:var(--muted)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent);
+       border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:999px;padding:2px 9px;margin-right:6px}
+  a{color:var(--link)}
+  footer{max-width:900px;margin:0 auto;padding:0 20px 48px;color:var(--muted);font-size:13px}
+  .lang-zh{display:none}
+  html[lang="zh"] .lang-en{display:none}
+  html[lang="zh"] .lang-zh{display:block}
+  html[lang="zh"] td.lang-zh, html[lang="zh"] th.lang-zh{display:table-cell}
+  html[lang="zh"] .lang-zh.inline{display:inline}
+  .inline{display:none}
+  html[lang="zh"] .lang-en.inline{display:none}
+  @media print{ header{display:none} section{break-inside:avoid} body{background:#fff;color:#000} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand">Drill <span>Buddy</span></div>
+    <nav>
+      <a href="#ai">AI</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#qoder">Qoder</a>
+      <a href="#limits">Limits</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="btn-en" aria-pressed="true">EN</button>
+      <button id="btn-zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="lang-en">
+    <h1>How we use AI and Qoder</h1>
+    <p class="lede">Drill Buddy turns a photo of a room into a personalized emergency drill. The model is allowed to <em>see</em>; it is not allowed to <em>decide</em>. Everything a user is told comes from a deterministic rule engine, and Qoder was used as an engineering team rather than an autocomplete.</p>
+  </div>
+  <div class="lang-zh">
+    <h1>我们如何使用 AI 与 Qoder</h1>
+    <p class="lede">Drill Buddy 把一张房间照片变成一次个性化应急演练。模型只负责「看见」，不负责「判断」；用户看到的每一条结论都来自确定性规则引擎。Qoder 在开发过程中被当成一支有分工的工程团队，而不是补全工具。</p>
+  </div>
+
+  <section id="ai">
+    <div class="lang-en">
+      <h2>1 · AI in the product: the model perceives, code decides</h2>
+      <p>One sentence of design, applied everywhere: <strong>the model reports what it sees and where; code decides what it means.</strong> The model is Claude Sonnet 5.5 through the Anthropic Messages API with strict JSON-schema structured outputs, and its output is validated again in code before anything reaches a user.</p>
+      <table>
+        <thead><tr><th>Role</th><th>What the model does</th><th>What code does</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Observer</strong></td><td>Structured output: category, material, attributes, pixel bounding boxes, confidence, scene</td><td>Cleans the output, computes the 3×3 grid, hazard level, exits, the protective-action ladder, pet hiding spots and items needing confirmation</td></tr>
+          <tr><td><strong>Director</strong></td><td>Writes a 3-act drill and may only reference confirmed objects</td><td>Checks the invariants (3 acts, 3 options, exactly one correct, known rule IDs, known object IDs, timers), re-asks once with the exact errors, then falls back to a rule-built template</td></tr>
+          <tr><td><strong>Coach</strong></td><td>Writes the debrief in plain language</td><td>Computes results, score and the spaced-repetition schedule for weak rules (0 / 1 / 3 / 7 / 21 days)</td></tr>
+          <tr><td><strong>Commander</strong></td><td>Optional upgrade, only if it returns valid within 8 seconds</td><td>Shows a rule-built card at 0 seconds that is never empty, following the ShakeOut / FEMA ladder</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Every conclusion carries a rule ID (<code>EQ1</code>–<code>EQ6</code>, <code>WF1</code>–<code>WF10</code>) and an official source: Earthquake Country Alliance / ShakeOut, FEMA P-1078, Ready.gov.</li>
+        <li>Failures are honest. If recognition fails, the app says so and gives general guidance; sample data never stands in for the user's own room.</li>
+        <li>Same perception in, same answer out — the judgement layer is deterministic and testable.</li>
+      </ul>
+    </div>
+    <div class="lang-zh">
+      <h2>1 · 产品里的 AI：模型感知，代码判断</h2>
+      <p>一条设计约束贯穿全局：<strong>模型只报告「看见了什么、在哪里」，「这意味着什么」由代码决定。</strong>模型为 Claude Sonnet 5.5，通过 Anthropic Messages API 的 JSON Schema 结构化输出调用；输出在到达用户之前还会被代码再校验一遍。</p>
+      <table>
+        <thead><tr><th>角色</th><th>模型做什么</th><th>代码做什么</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Observer 观察员</strong></td><td>结构化输出：类别、材质、属性、像素框、置信度、场景</td><td>清洗输出、计算九宫格、风险等级、出口、保护动作梯度、宠物躲藏点、待确认项</td></tr>
+          <tr><td><strong>Director 导演</strong></td><td>写 3 幕剧本，且只能引用已确认的物体</td><td>逐条校验不变量（3 幕、3 个选项、唯一正确项、规则 ID 合法、引用 ID 合法、计时范围），不合格带错误重问一次，再退到规则模板</td></tr>
+          <tr><td><strong>Coach 教练</strong></td><td>把复盘写成人话</td><td>先算好对错、分数与弱项间隔重复（0 / 1 / 3 / 7 / 21 天）</td></tr>
+          <tr><td><strong>Commander 指挥官</strong></td><td>8 秒内返回且合法才替换</td><td>0 秒先出规则卡，永不为空，遵循 ShakeOut / FEMA 梯度</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>每条结论都挂规则 ID（<code>EQ1</code>–<code>EQ6</code>、<code>WF1</code>–<code>WF10</code>）和官方来源：Earthquake Country Alliance / ShakeOut、FEMA P-1078、Ready.gov。</li>
+        <li>失败是诚实的：识别失败就如实说明并只给通用建议，绝不用示例数据冒充用户的房间。</li>
+        <li>同样的感知输入必然得到同样的结论——判断层是确定性、可测试的。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <div class="lang-en">
+      <h2>2 · Evidence, not claims</h2>
+      <div class="grid">
+        <div class="stat"><b>3 / 3</b><span>real photos returned HTTP 200 with a complete structured answer in the API probe (2026-12-08)</span></div>
+        <div class="stat"><b>5 / 5</b><span>cats found in the home photo, each with its own box</span></div>
+        <div class="stat"><b>33</b><span>offline rule tests pass, with no AI calls</span></div>
+        <div class="stat"><b>4</b><span>real-photo examples on the home screen, each reviewed against the photo</span></div>
+      </div>
+      <h3>What the probe showed</h3>
+      <ul>
+        <li>A projector screen was not mistaken for a window; windows hidden behind blinds were still found.</li>
+        <li>A glass double door was classified as leading outside, so it appears both as an exit and as a hazard.</li>
+        <li>Latency 10–34 s per photo; about 5,000 input tokens and 1,600–5,400 output tokens.</li>
+      </ul>
+      <h3>Where to look</h3>
+      <ul>
+        <li>Design and rules: <code>docs/ALGO_SPEC.md</code>, <code>app/core/rules.py</code>, <code>app/core/rubric.py</code></li>
+        <li>Prompts and schemas: <code>app/ai/prompts.py</code>; flows: <code>app/ai/pipeline.py</code></li>
+        <li>Probe output: <code>eval_runs/20261208-070019/probe.json</code></li>
+        <li>Offline tests: <code>tools/test_core_offline.py</code></li>
+      </ul>
+    </div>
+    <div class="lang-zh">
+      <h2>2 · 用证据说话</h2>
+      <div class="grid">
+        <div class="stat"><b>3 / 3</b><span>真实照片在 API 探针中全部返回 200 且结构化输出完整（2026-12-08）</span></div>
+        <div class="stat"><b>5 / 5</b><span>家那张照片里的 5 只猫全部找到，每只都有独立坐标框</span></div>
+        <div class="stat"><b>33</b><span>规则层离线测试全部通过，不调用 AI</span></div>
+        <div class="stat"><b>4</b><span>首页真实照片案例，逐项对照照片核对过</span></div>
+      </div>
+      <h3>探针证明了什么</h3>
+      <ul>
+        <li>投影幕布没有被误判为窗户；被卷帘遮住的窗户仍然被找到。</li>
+        <li>玻璃对开门被判定为通向室外，因此同时出现在出口和危险物里。</li>
+        <li>单张耗时 10–34 秒；输入约 5,000 tokens，输出 1,600–5,400 tokens。</li>
+      </ul>
+      <h3>去哪里看</h3>
+      <ul>
+        <li>设计与规则：<code>docs/ALGO_SPEC.md</code>、<code>app/core/rules.py</code>、<code>app/core/rubric.py</code></li>
+        <li>Prompt 与 Schema：<code>app/ai/prompts.py</code>；流程编排：<code>app/ai/pipeline.py</code></li>
+        <li>探针原始输出：<code>eval_runs/20261208-070019/probe.json</code></li>
+        <li>离线测试：<code>tools/test_core_offline.py</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="qoder">
+    <div class="lang-en">
+      <h2>3 · Qoder in development: a team, not an autocomplete</h2>
+      <p>We configured an Agent Team with written roles, outputs and boundaries — a product manager as lead, plus researcher, full-stack engineer, test engineer and pitch specialist — and delegated research and review as <em>analysis-only</em> tasks. No code was changed without confirmation, and no conclusion was accepted without evidence.</p>
+      <h3>Three cases that show the difference</h3>
+      <ul>
+        <li><strong>Refusing to guess.</strong> Recognition looked inaccurate. Instead of tuning prompts, we reproduced the API and proved the original configuration could never succeed: the response-format parameter was rejected with HTTP 400 and the default model had been retired with HTTP 404. The "inaccurate recognition" was a silent fallback to demo data. Only then did we fix the call chain.</li>
+        <li><strong>Measurement before optimization.</strong> Public datasets carry no hazard, risk or grid labels, so the benchmark had to be self-built: an annotated photo set, six metrics, matching rules and a cost estimate, written up as a plan before any code.</li>
+        <li><strong>Read-only review with file-and-line evidence.</strong> A review pass surfaced deployment gaps and time-budget mismatches, each tied to a specific file and line.</li>
+      </ul>
+      <h3>How work was verified</h3>
+      <ul>
+        <li>Real API probes, offline rule tests, and in-app browser runs of the actual pages.</li>
+        <li>Project memory carried the root cause and the build environment across sessions, so the same diagnosis was not repeated.</li>
+        <li>Related conversations were consolidated into one pinned group so the project's state lives in one place.</li>
+      </ul>
+    </div>
+    <div class="lang-zh">
+      <h2>3 · 开发里的 Qoder：是团队，不是补全工具</h2>
+      <p>我们配置了一支 Agent Team，并把每个工种的职责、产出和边界写进文档——产品经理担任 leader，另有调研、全栈、测试、路演四个角色；调研和评审都以「只分析、不改代码」的方式委派。未经确认不改代码，没有证据不采信结论。</p>
+      <h3>三个能说明差别的事例</h3>
+      <ul>
+        <li><strong>拒绝猜测。</strong>识别看起来不准，我们没有去调 prompt，而是复现 API，证明原配置根本不可能成功：响应格式参数被 400 拒绝，默认模型已退役返回 404。所谓「识别不准」其实是失败后静默回落到演示数据。修调用链是在这之后才做的。</li>
+        <li><strong>先度量再优化。</strong>公开数据集没有危险、风险、格位标注，所以基准必须自建：标注照片集、六项指标、匹配规则和成本估算，先写成方案再动代码。</li>
+        <li><strong>带文件行号的只读评审。</strong>一轮评审找出部署缺口与时间预算错配，每一条都指向具体文件和行号。</li>
+      </ul>
+      <h3>工作是怎么被验证的</h3>
+      <ul>
+        <li>真实 API 探针、规则层离线测试，以及在应用内浏览器里跑真实页面。</li>
+        <li>项目记忆跨会话保存了根因和构建环境，避免重复诊断。</li>
+        <li>相关会话被整理进同一个置顶分组，项目状态集中在一处。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="lang-en">
+      <h2>4 · Why this is not a wrapper</h2>
+      <ul>
+        <li><span class="tag">1</span><strong>Model output never becomes advice directly.</strong> Structured output, then code validation, then rules — a wrong model answer cannot reach the user as a recommendation.</li>
+        <li><span class="tag">2</span><strong>Every recommendation is traceable.</strong> A rule ID and an official source, not a sentence from a model.</li>
+        <li><span class="tag">3</span><strong>Failures are visible and reproducible.</strong> Traces, probes and tests live in the repository; "it looks like it works" is not accepted as done.</li>
+      </ul>
+      <p class="quote">Life has no restart button, but drills can be replayed.</p>
+    </div>
+    <div class="lang-zh">
+      <h2>4 · 为什么这不是「套壳」</h2>
+      <ul>
+        <li><span class="tag">1</span><strong>模型输出不会直接变成建议。</strong>结构化输出 → 代码校验 → 规则判定，模型错了也不会把错误答案当建议交给用户。</li>
+        <li><span class="tag">2</span><strong>每条建议都可追溯。</strong>是规则 ID 加官方来源，而不是模型的一句话。</li>
+        <li><span class="tag">3</span><strong>失败可见、可复现。</strong>trace、探针和测试都在仓库里；「看起来能用」不算完成。</li>
+      </ul>
+      <p class="quote">生命不能重开，但演练可以。</p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="lang-en">
+      <h2>5 · Shipped, and what is still open</h2>
+      <h3>Shipped</h3>
+      <ul>
+        <li>Live web demo, installable PWA, and an Android APK built with Capacitor 7.</li>
+        <li>Bilingual (Chinese / English), with an offline emergency card that only stores facts about the user's own room.</li>
+      </ul>
+      <h3>Still open — stated plainly</h3>
+      <ul>
+        <li>Live recognition needs the local server. The APK and the static Pages build show the rule card, the offline card and the reviewed examples.</li>
+        <li>Recognition accuracy is not yet benchmarked: the evaluation plan is written, the measured run is pending.</li>
+        <li>In emergency mode the AI upgrade rarely lands inside its 8-second budget, because measured perception takes 10–34 seconds. The rule card is the reliable path today.</li>
+      </ul>
+    </div>
+    <div class="lang-zh">
+      <h2>5 · 已交付，以及还没解决的</h2>
+      <h3>已交付</h3>
+      <ul>
+        <li>在线演示、可安装的 PWA，以及用 Capacitor 7 打包的 Android APK。</li>
+        <li>中英双语；离线应急卡只保存用户自己房间的事实。</li>
+      </ul>
+      <h3>仍然存在的问题（如实说明）</h3>
+      <ul>
+        <li>实时识别需要本地服务；APK 与静态 Pages 版本提供规则卡、离线卡和已核对案例。</li>
+        <li>识别准确率尚未量化：评测方案已写好，实测尚未执行。</li>
+        <li>应急模式下 AI 增强很难在 8 秒预算内返回（实测感知耗时 10–34 秒），目前可靠路径是规则卡。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="lang-en">
+      <h2>Links</h2>
+      <ul>
+        <li><a href="https://juwansa1.github.io/drill-buddy/">Live demo</a> · <a href="https://juwansa1.github.io/drill-buddy/app.html">Installable app</a></li>
+        <li><a href="https://github.com/JuWansa1/drill-buddy">Repository</a> · <a href="https://github.com/JuWansa1/drill-buddy/releases/tag/v1.0.0">Android APK (v1.0.0)</a></li>
+      </ul>
+    </div>
+    <div class="lang-zh">
+      <h2>链接</h2>
+      <ul>
+        <li><a href="https://juwansa1.github.io/drill-buddy/">在线演示</a> · <a href="https://juwansa1.github.io/drill-buddy/app.html">可安装版本</a></li>
+        <li><a href="https://github.com/JuWansa1/drill-buddy">代码仓库</a> · <a href="https://github.com/JuWansa1/drill-buddy/releases/tag/v1.0.0">Android APK（v1.0.0）</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="lang-en">Drill Buddy · prepared with Qoder · updated 2026-12-08</div>
+  <div class="lang-zh">Drill Buddy · 使用 Qoder 制作 · 更新于 2026-12-08</div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var en = document.getElementById('btn-en'), zh = document.getElementById('btn-zh');
+  function set(l) {
+    root.lang = l === 'zh' ? 'zh' : 'en';
+    en.setAttribute('aria-pressed', l !== 'zh');
+    zh.setAttribute('aria-pressed', l === 'zh');
+    try { localStorage.setItem('db_showcase_lang', l); } catch (e) {}
+  }
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null;
+  try { saved = localStorage.getItem('db_showcase_lang'); } catch (e) {}
+  set(q || saved || 'en');
+  en.onclick = function () { set('en'); };
+  zh.onclick = function () { set('zh'); };
+})();
+</script>
+
+</body>
+</html>
