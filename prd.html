@@ -45,6 +45,37 @@ th{color:var(--mute);font-weight:600}
 .quote{font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.25;max-width:30ch}
 ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:6px}
 .hidden{display:none}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.fade.in{opacity:1;transform:none}
+.timer{display:flex;align-items:center;gap:14px;margin:18px 0}
+.ring{width:58px;height:58px;flex:0 0 58px}.ring circle{fill:none;stroke-width:6}.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--amber);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1s linear}
+.ring text{fill:var(--ink);font:800 20px Overpass,sans-serif}
+.scanline{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--amber),transparent);box-shadow:0 0 18px 4px rgba(245,165,36,.55);top:0;opacity:0}
+.scanning .scanline{animation:scan 1.6s ease-in-out 1;opacity:1}
+@keyframes scan{0%{top:0}100%{top:100%}}
+.box{opacity:0;transition:opacity .35s ease}.box.on{opacity:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:28px;line-height:1}.stat span{font-size:13px;color:var(--mute)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin-top:20px}
+.flow .arrow{align-self:center;width:46px;height:4px;background:var(--line);position:relative;overflow:hidden;border-radius:4px}
+.flow .arrow::after{content:"";position:absolute;inset:0;width:40%;background:var(--amber);animation:flowdot 1.4s linear infinite}
+@keyframes flowdot{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+.flow .card{transition:border-color .4s,transform .4s}.flow .card.lit{border-color:var(--amber);transform:translateY(-4px)}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+@media(max-width:860px){.flow{grid-template-columns:1fr}.flow .arrow{width:4px;height:28px;justify-self:center}.flow .arrow::after{width:100%;height:40%;animation:flowdown 1.4s linear infinite}.stats{grid-template-columns:1fr 1fr}}
+@keyframes flowdown{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{font:600 15px Overpass,sans-serif;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--amber);color:var(--amber)}
+.tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ladder-out{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.ladder-out{grid-template-columns:1fr}}
+.ladder-out img{width:100%;border-radius:12px;display:block;aspect-ratio:4/3;object-fit:cover}
+.lvl{font:800 13px Overpass,sans-serif;color:#111;background:var(--green);border-radius:6px;padding:2px 8px}
+.ex .pic{position:relative}.ex .pic svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}
+.ex:hover .pic svg,.ex:focus-within .pic svg{opacity:1}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none}.flow .arrow::after,.scanning .scanline{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -57,9 +88,17 @@ ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:6px}
    <h1>Look at this room. If it started shaking right now, where would you go?</h1>
    <p class="lede" style="margin-top:18px">Take ten seconds. The table by the window? The door? The bed where the cats are?
     Most of us have never asked this question about the rooms we actually live in — and the first time we really need the answer, there is no second try.</p>
-   <button class="reveal" id="reveal" aria-expanded="false" aria-controls="answer">See what the Observer says</button>
+   <div class="timer" id="timer">
+    <svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="ringFg" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="0"/><text x="32" y="39" text-anchor="middle" id="ringNum">10</text></svg>
+    <div><b>Your ten seconds.</b><br><span class="mute" style="font-size:15px">Decide before the Observer does.</span></div>
+   </div>
+   <button class="reveal" id="reveal" aria-expanded="false" aria-controls="answer">I'm ready — show the Observer</button>
    <div id="answer" class="hidden" style="margin-top:18px">
-    <div class="answer"><b>Best action right now:</b> <span id="ansText">Kneel next to an interior wall, bend over to protect vital organs and cover your head and neck with your arms. Stay away from the glass double doors and the windows. Not the round marble table: it is next to glass.</span></div>
+    <div class="stats" id="stats">
+     <div class="stat"><b data-k="objects">0</b><span>things seen</span></div><div class="stat"><b data-k="hazards" style="color:var(--red)">0</b><span>hazards</span></div>
+     <div class="stat"><b data-k="exits" style="color:var(--green)">0</b><span>exit</span></div><div class="stat"><b data-k="pets" style="color:var(--orange)">0</b><span>cats</span></div>
+    </div>
+    <div class="answer" style="margin-top:14px"><b>Best action right now:</b> <span id="ansText">Kneel next to an interior wall, bend over to protect vital organs and cover your head and neck with your arms. Stay away from the glass double doors and the windows. Not the round marble table: it is next to glass.</span></div>
     <div class="chips">
      <span class="chip" style="--c:var(--red)">High risk</span><span class="chip" style="--c:var(--amber)">Mid risk</span>
      <span class="chip" style="--c:var(--green)">Exit</span><span class="chip" style="--c:var(--orange)">Pet</span>
@@ -70,11 +109,12 @@ ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:6px}
   <figure class="photo" style="margin:0" id="hero">
    <img src="examples/home-quake/photo.jpg" alt="A hillside living room with glass doors, large windows, a sofa bed and five cats">
    <svg id="boxes" aria-hidden="true"></svg>
+   <div class="scanline" aria-hidden="true"></div>
   </figure>
  </div>
 </header>
 
-<section class="band"><div class="wrap grid2">
+<section class="band"><div class="wrap fade grid2">
  <div>
   <div class="kicker">Why</div>
   <h2>Life has no restart. Drills do.</h2>
@@ -89,7 +129,7 @@ ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:6px}
  </div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band"><div class="wrap fade">
  <div class="kicker">What it is</div>
  <h2>Two modes for two moments</h2>
  <div class="grid2">
@@ -104,7 +144,7 @@ ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:6px}
  </div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band"><div class="wrap fade">
  <div class="kicker">How to use it</div>
  <h2>Five minutes, once. Then it's yours.</h2>
  <div class="grid2">
@@ -121,17 +161,30 @@ ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:6px}
  </div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band"><div class="wrap fade">
  <div class="kicker">How the Observer thinks</div>
  <h2>AI perceives. Rules decide.</h2>
  <p class="lede">A vision model is good at seeing and bad at being accountable. So the Observer is split in two.</p>
- <div class="grid3" style="margin-top:20px">
-  <div class="card"><h3>1 · Perceive (AI)</h3><p class="mute" style="margin:0">The model lists only what it can see — kind, material, attributes, a pixel bounding box and its confidence — through schema-enforced structured output. It never decides risk, exits or advice.</p></div>
-  <div class="card"><h3>2 · Decide (code)</h3><p class="mute" style="margin:0">Deterministic, tested rules turn those facts into risk levels, exits and one protective action. Every conclusion carries a rubric rule (EQ1–6, WF1–10) and traces to official ShakeOut / FEMA guidance.</p></div>
-  <div class="card"><h3>3 · Confirm (you)</h3><p class="mute" style="margin:0">Low-confidence exits and hazards need one tap before they reach the drill or the offline card. Only facts you confirmed are trusted when it is real.</p></div>
+ <div class="flow" id="flow">
+  <div class="card"><span class="tag" style="background:rgba(62,155,255,.15);color:var(--blue)">AI · VISION</span><h3>1 · Perceive</h3><p class="mute" style="margin:0">The model lists only what it can see — kind, material, attributes, a pixel bounding box and its confidence — through schema-enforced structured output. It never decides risk, exits or advice.</p></div>
+  <div class="arrow" aria-hidden="true"></div>
+  <div class="card"><span class="tag" style="background:rgba(245,165,36,.15);color:var(--amber)">CODE · RULES</span><h3>2 · Decide</h3><p class="mute" style="margin:0">Deterministic, tested rules turn those facts into risk levels, exits and one protective action. Every conclusion carries a rubric rule (EQ1–6, WF1–10) and traces to official ShakeOut / FEMA guidance.</p></div>
+  <div class="arrow" aria-hidden="true"></div>
+  <div class="card"><span class="tag" style="background:rgba(48,164,108,.15);color:var(--green)">YOU · CONFIRM</span><h3>3 · Confirm</h3><p class="mute" style="margin:0">Low-confidence exits and hazards need one tap before they reach the drill or the offline card. Missing a door? It asks for that exact photo.</p></div>
  </div>
  <h3 style="margin-top:32px">The protective-action ladder — never empty</h3>
- <p class="mute">"There is no table" is not an answer. The Observer always returns the best action available, top to bottom:</p>
+ <p class="mute">"There is no table" is not an answer. Pick a situation — the answer comes from the real examples and the profile:</p>
+ <div class="tabs" role="tablist" id="ladTabs">
+  <button role="tab" aria-selected="true" data-case="classroom">Lecture hall</button>
+  <button role="tab" aria-selected="false" data-case="home">Home, table by the glass</button>
+  <button role="tab" aria-selected="false" data-case="wheel">Home, in a wheelchair</button>
+  <button role="tab" aria-selected="false" data-case="fire">Home, wildfire, 5 cats</button>
+ </div>
+ <div class="card ladder-out" role="tabpanel" aria-live="polite">
+  <img id="ladImg" src="examples/classroom-quake/photo.jpg" alt="">
+  <div><span class="lvl" id="ladLvl">L2</span><p style="font-size:19px;font-weight:600;margin:10px 0 6px" id="ladText"></p><p class="mute" style="margin:0;font-size:14px" id="ladWhy"></p></div>
+ </div>
+ <p class="mute" style="margin-top:22px">The full ladder, top to bottom:</p>
  <table>
   <tr><th>When</th><th>Best action</th></tr>
   <tr><td>Uses a wheelchair or walker</td><td>Lock the wheels, stay seated, bend forward, cover head and neck with arms, a book or a bag</td></tr>
@@ -149,20 +202,20 @@ ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:6px}
  </ul>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band"><div class="wrap fade">
  <div class="kicker">Evidence</div>
  <h2>Verified on real rooms</h2>
- <p class="mute">Real photos, real recognition, every item checked against the photo by a person. Open them in the app's Drill tab.</p>
+ <p class="mute">Real photos, real recognition, every item checked against the photo by a person. Hover a photo to see what the Observer drew; open them in the app's Drill tab.</p>
  <div class="grid4" style="margin-top:16px">
-  <div class="ex card"><a href="index.html"><img src="examples/classroom-quake/photo.jpg" alt="Classroom"><b>Classroom · earthquake</b></a><p class="mute" style="font-size:14px;margin:6px 0 0">No door in frame, no tables. Answer: drop between seats, away from the hanging lights and projector — and the photo it still needs.</p></div>
-  <div class="ex card"><a href="index.html"><img src="examples/lecture-quake/photo.jpg" alt="Lecture room"><b>Lecture room · earthquake</b></a><p class="mute" style="font-size:14px;margin:6px 0 0">Projector screen and chalkboard are not mistaken for windows; both shaded windows are found.</p></div>
-  <div class="ex card"><a href="index.html"><img src="examples/home-quake/photo.jpg" alt="Hillside home"><b>Hillside home · earthquake</b></a><p class="mute" style="font-size:14px;margin:6px 0 0">The only sturdy table is against glass — rejected, with the reason shown.</p></div>
-  <div class="ex card"><a href="index.html"><img src="examples/home-wildfire/photo.jpg" alt="Hillside home, wildfire"><b>Hillside home · wildfire · 5 cats</b></a><p class="mute" style="font-size:14px;margin:6px 0 0">All five cats found and located; the glass double door is both the exit and a hazard.</p></div>
+  <div class="ex card" data-ex="classroom-quake"><a href="index.html"><div class="pic"><img src="examples/classroom-quake/photo.jpg" alt="Classroom"><svg aria-hidden="true"></svg></div><b>Classroom · earthquake</b></a><p class="mute" style="font-size:14px;margin:6px 0 0">No door in frame, no tables. Answer: drop between seats, away from the hanging lights and projector — and the photo it still needs.</p></div>
+  <div class="ex card" data-ex="lecture-quake"><a href="index.html"><div class="pic"><img src="examples/lecture-quake/photo.jpg" alt="Lecture room"><svg aria-hidden="true"></svg></div><b>Lecture room · earthquake</b></a><p class="mute" style="font-size:14px;margin:6px 0 0">Projector screen and chalkboard are not mistaken for windows; both shaded windows are found.</p></div>
+  <div class="ex card" data-ex="home-quake"><a href="index.html"><div class="pic"><img src="examples/home-quake/photo.jpg" alt="Hillside home"><svg aria-hidden="true"></svg></div><b>Hillside home · earthquake</b></a><p class="mute" style="font-size:14px;margin:6px 0 0">The only sturdy table is against glass — rejected, with the reason shown.</p></div>
+  <div class="ex card" data-ex="home-wildfire"><a href="index.html"><div class="pic"><img src="examples/home-wildfire/photo.jpg" alt="Hillside home, wildfire"><svg aria-hidden="true"></svg></div><b>Hillside home · wildfire · 5 cats</b></a><p class="mute" style="font-size:14px;margin:6px 0 0">All five cats found and located; the glass double door is both the exit and a hazard.</p></div>
  </div>
  <p class="mute" style="margin-top:18px;font-size:15px">One more finding, kept on record: the hackathon-day configuration called a model that had already been retired, so that build ran on clearly labelled sample data. Engine v2 was rebuilt and verified against the photos above.</p>
 </div></section>
 
-<section class="band"><div class="wrap grid2">
+<section class="band"><div class="wrap fade grid2">
  <div>
   <div class="kicker">Limits we state out loud</div>
   <ul class="mute">
@@ -190,29 +243,67 @@ ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:6px}
 
 <script>
 (function(){
-  var btn=document.getElementById('reveal'), ans=document.getElementById('answer'), svg=document.getElementById('boxes'), data=null;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var C={high:'#e5484d',mid:'#f5a524',exit:'#30a46c',pet:'#fb923c'};
-  fetch('examples/home-quake/observe.en.json').then(function(r){return r.json();}).then(function(o){data=o;
-    if(o.protect&&o.protect.text) document.getElementById('ansText').textContent=o.protect.text;}).catch(function(){});
-  function draw(){
-    if(!data) return;
-    var W=data.image.w,H=data.image.h,hz={},ex={},out='';
-    (data.hazards||[]).forEach(function(h){hz[h.object_id]=h.risk;});
-    (data.exits||[]).forEach(function(e){ex[e.object_id]=1;});
-    svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('preserveAspectRatio','none');
-    (data.objects||[]).forEach(function(o){
-      var role=o.kind==='pet'?'pet':ex[o.id]?'exit':hz[o.id]; if(!role||role==='low') return;
-      var b=o.bbox,c=C[role],fs=Math.round(W/40);
-      out+='<rect x="'+b[0]+'" y="'+b[1]+'" width="'+(b[2]-b[0])+'" height="'+(b[3]-b[1])+'" fill="'+c+'" fill-opacity=".12" stroke="'+c+'" stroke-width="'+Math.max(4,W/250)+'" rx="'+W/150+'"/>';
-      out+='<text x="'+(b[0]+8)+'" y="'+(b[1]+fs+6)+'" font-size="'+fs+'" font-weight="800" fill="#fff" stroke="#000" stroke-width="'+fs/6+'" paint-order="stroke" font-family="Overpass,sans-serif">'+(o.label_en||o.label).replace(/[<&]/g,'')+'</text>';
+  var cache={};
+  function load(id,lang){var k=id+lang;if(!cache[k])cache[k]=fetch('examples/'+id+'/observe.'+lang+'.json').then(function(r){return r.json();});return cache[k];}
+  function rects(o,stagger){
+    var W=o.image.w,H=o.image.h,hz={},ex={},out=[];
+    (o.hazards||[]).forEach(function(h){hz[h.object_id]=h.risk;});(o.exits||[]).forEach(function(e){ex[e.object_id]=1;});
+    (o.objects||[]).forEach(function(x){
+      var role=x.kind==='pet'?'pet':ex[x.id]?'exit':hz[x.id];if(!role||role==='low')return;
+      var b=x.bbox,c=C[role],fs=Math.round(W/40),lab=(x.label_en||x.label).replace(/[<&]/g,'').replace(/\s*\(.*\)$/,'');
+      out.push('<g class="box'+(stagger?'':' on')+'"><rect x="'+b[0]+'" y="'+b[1]+'" width="'+(b[2]-b[0])+'" height="'+(b[3]-b[1])+'" fill="'+c+'" fill-opacity=".12" stroke="'+c+'" stroke-width="'+Math.max(4,W/250)+'" rx="'+W/150+'"/>'+
+        (stagger?'<text x="'+(b[0]+8)+'" y="'+(b[1]+fs+6)+'" font-size="'+fs+'" font-weight="800" fill="#fff" stroke="#000" stroke-width="'+fs/6+'" paint-order="stroke" font-family="Overpass,sans-serif">'+lab+'</text>':'')+'</g>');
     });
-    svg.innerHTML=out;
+    return {W:W,H:H,html:out.join('')};
   }
-  btn.addEventListener('click',function(){
-    var open=ans.classList.toggle('hidden')===false;
-    btn.setAttribute('aria-expanded',open); btn.textContent=open?'Hide the answer':'See what the Observer says';
-    if(open) draw(); else svg.innerHTML='';
+  /* hero: 10-second countdown, then scan */
+  var btn=document.getElementById('reveal'),ans=document.getElementById('answer'),svg=document.getElementById('boxes'),hero=document.getElementById('hero');
+  var fg=document.getElementById('ringFg'),num=document.getElementById('ringNum'),left=10,iv=null,done=false;
+  function tick(){left--;num.textContent=Math.max(0,left);fg.setAttribute('stroke-dashoffset',String(169.6*(10-left)/10));if(left<=0){clearInterval(iv);reveal();}}
+  function startTimer(){if(iv||done)return;iv=setInterval(tick,1000);}
+  var heroObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)startTimer();});},{threshold:.5});heroObs.observe(hero);
+  function countUp(el,to){var n=0,step=Math.max(1,Math.ceil(to/18));var t=setInterval(function(){n=Math.min(to,n+step);el.textContent=n;if(n>=to)clearInterval(t);},reduce?1:45);}
+  function reveal(){
+    if(done)return;done=true;clearInterval(iv);document.getElementById('timer').style.opacity=.45;
+    ans.classList.remove('hidden');btn.setAttribute('aria-expanded','true');btn.textContent='Replay the scan';
+    load('home-quake','en').then(function(o){
+      if(o.protect&&o.protect.text)document.getElementById('ansText').textContent=o.protect.text;
+      var r=rects(o,true);svg.setAttribute('viewBox','0 0 '+r.W+' '+r.H);svg.setAttribute('preserveAspectRatio','none');svg.innerHTML=r.html;
+      hero.classList.remove('scanning');void hero.offsetWidth;hero.classList.add('scanning');
+      var gs=svg.querySelectorAll('.box');gs.forEach(function(g,i){setTimeout(function(){g.classList.add('on');},reduce?0:150+i*110);});
+      var cnt={objects:(o.objects||[]).length,hazards:(o.hazards||[]).filter(function(h){return h.risk!=='low';}).length,exits:(o.exits||[]).length,pets:((o.pets||{}).count!=null?o.pets.count:((o.pets||{}).seen||[]).length)};
+      document.querySelectorAll('#stats b').forEach(function(b){countUp(b,cnt[b.dataset.k]||0);});
+    }).catch(function(){});
+  }
+  btn.addEventListener('click',function(){if(done){done=false;svg.innerHTML='';}reveal();});
+  /* flow: light the steps in turn */
+  var cards=document.querySelectorAll('#flow .card'),fi=0;
+  if(!reduce)setInterval(function(){cards.forEach(function(c,i){c.classList.toggle('lit',i===fi);});fi=(fi+1)%cards.length;},1400);
+  /* ladder tabs */
+  var CASES={
+    classroom:{img:'examples/classroom-quake/photo.jpg',src:['classroom-quake'],why:'Rows of tablet-arm chairs, no tables, a crowd. A lone lectern up front is not a shelter for the people seated.'},
+    home:{img:'examples/home-quake/photo.jpg',src:['home-quake'],why:'There is a sturdy marble table — but it stands against a wall of glass, so the rule rejects it and says why.'},
+    wheel:{img:'examples/home-quake/photo.jpg',lvl:'L0',text:'Lock your wheels, stay seated and bend forward, cover your head and neck with your arms, a book or a bag until the shaking stops.',why:'Same room, different body. Mobility in the profile changes the action before anything in the photo does.'},
+    fire:{img:'examples/home-wildfire/photo.jpg',src:['home-wildfire'],why:'For wildfire the action is to leave. The Observer still counts five cats and marks where they hide, for the roll call and the firefighter card.'}
+  };
+  function showCase(k){
+    var c=CASES[k];document.querySelectorAll('#ladTabs button').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.case===k));});
+    document.getElementById('ladImg').src=c.img;document.getElementById('ladWhy').textContent=c.why;
+    if(c.text){document.getElementById('ladText').textContent=c.text;document.getElementById('ladLvl').textContent=c.lvl;return;}
+    load(c.src[0],'en').then(function(o){document.getElementById('ladText').textContent=o.protect.text;document.getElementById('ladLvl').textContent=o.protect.level==='WF'?'WF7':o.protect.level;});
+  }
+  document.querySelectorAll('#ladTabs button').forEach(function(b){b.addEventListener('click',function(){showCase(b.dataset.case);});});
+  showCase('classroom');
+  /* example hover boxes */
+  document.querySelectorAll('.ex[data-ex]').forEach(function(card){
+    var s=card.querySelector('.pic svg');
+    load(card.dataset.ex,'en').then(function(o){var r=rects(o,false);s.setAttribute('viewBox','0 0 '+r.W+' '+r.H);s.setAttribute('preserveAspectRatio','xMidYMid slice');s.innerHTML=r.html;});
   });
+  /* fade in on scroll */
+  var fo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');fo.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.fade').forEach(function(el){fo.observe(el);});
 })();
 </script>
 </body>
